@@ -122,7 +122,7 @@ protected:
     bool root_set{false};
     using element_checkpoint = std::pair<checkpoint_if*, checkpoint_hndl>;
     std::unordered_map<checkpoint_hndl, std::vector<element_checkpoint>> snapshots;
-    checkpoint_hndl next_handle{1};
+    checkpoint_hndl handle{0};
 };
 
 } // namespace mem

@@ -39,26 +39,28 @@
 namespace iss {
 namespace mem {
 checkpoint_if::checkpoint_hndl memory_hierarchy::create() {
-    const auto handle = next_handle;
-    auto& snapshot = snapshots.try_emplace(handle).first->second;
+    auto res = snapshots.try_emplace(++handle); // res is a pair of iterator and bool
+    if(!res.second)
+        return 0;
+    auto it = res.first;
+    auto& checkpoints = it->second; // std::vector<element_checkpoint>
     try {
-        snapshot.reserve(hierarchy.size());
+        checkpoints.reserve(hierarchy.size());
         auto root_elem = root_set ? hierarchy[0] : nullptr;
         for(size_t i = root_set ? 1 : 0; i < hierarchy.size(); ++i) {
             if(hierarchy[i] != root_elem) {
-                auto* checkpoint = hierarchy[i]->get_checkpoint_if();
-                if(checkpoint && std::none_of(snapshot.begin(), snapshot.end(),
-                                              [checkpoint](const element_checkpoint& e) { return e.first == checkpoint; }))
-                    snapshot.emplace_back(checkpoint, checkpoint->create());
+                auto* elem_checkpoint = hierarchy[i]->get_checkpoint_if();
+                if(elem_checkpoint && std::none_of(checkpoints.begin(), checkpoints.end(),
+                                              [elem_checkpoint](const element_checkpoint& e) { return e.first == elem_checkpoint; }))
+                    checkpoints.emplace_back(elem_checkpoint, elem_checkpoint->create());
             }
         }
     } catch(...) {
-        for(auto& element : snapshot)
-            element.first->drop(element.second);
+        for(auto& checkpoint : checkpoints)
+            checkpoint.first->drop(checkpoint.second);
         snapshots.erase(handle);
         throw;
     }
-    ++next_handle;
     return handle;
 }
 
@@ -66,10 +68,10 @@ bool memory_hierarchy::restore(checkpoint_hndl handle) {
     auto it = snapshots.find(handle);
     if(it == snapshots.end())
         return false;
-    for(auto& element : it->second)
-        if(!element.first->restore(element.second))
-            return false;
-    return true;
+    auto success = true;
+    for(auto& checkpoint : it->second)
+        success &= checkpoint.first->restore(checkpoint.second);
+    return success;
 }
 
 bool memory_hierarchy::drop(checkpoint_hndl handle) {
@@ -78,7 +80,7 @@ bool memory_hierarchy::drop(checkpoint_hndl handle) {
         return false;
     bool success = true;
     for(auto& element : it->second)
-        success = element.first->drop(element.second) && success;
+        success &= element.first->drop(element.second);
     snapshots.erase(it);
     return success;
 }

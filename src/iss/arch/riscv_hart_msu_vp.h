@@ -185,7 +185,7 @@ riscv_hart_msu_vp<BASE, FEAT>::riscv_hart_msu_vp()
     if(FEAT & FEAT_DEBUG)
         this->add_debug_csrs();
 
-    if(FEAT & FEAT_AIA && traits<BASE>::XLEN == 32) {
+    if((FEAT & FEAT_AIA) && traits<BASE>::XLEN == 32) {
         this->max_clint_irq_num = 64;
         this->csr_rd_cb[miph] = MK_CSR_RD_CB(read_ip);
         this->csr_wr_cb[miph] = MK_CSR_WR_CB(write_ip);
