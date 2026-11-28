@@ -1148,7 +1148,7 @@ template <typename CORE> struct checkpoint_impl : checkpoint_if {
 
         snapshot() = delete;
 
-        snapshot(snapshot const &) = delete;
+        snapshot(snapshot const&) = delete;
 
         snapshot(snapshot&& o)
         : hart(o.hart)
@@ -1171,7 +1171,7 @@ template <typename CORE> struct checkpoint_impl : checkpoint_if {
 
         snapshot& operator=(snapshot const&) = delete;
 
-        snapshot& operator=(snapshot &&) = delete;
+        snapshot& operator=(snapshot&&) = delete;
 
         ~snapshot() {
             if(memory)
@@ -1197,7 +1197,6 @@ template <typename CORE> struct checkpoint_impl : checkpoint_if {
             hart.cycle_offset = cycle_offset;
             hart.instret_offset = instret_offset;
         }
-
     };
 
     checkpoint_hndl create() override {
