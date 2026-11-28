@@ -51,7 +51,7 @@ checkpoint_if::checkpoint_hndl memory_hierarchy::create() {
             if(hierarchy[i] != root_elem) {
                 auto* elem_checkpoint = hierarchy[i]->get_checkpoint_if();
                 if(elem_checkpoint && std::none_of(checkpoints.begin(), checkpoints.end(),
-                                              [elem_checkpoint](const element_checkpoint& e) { return e.first == elem_checkpoint; }))
+                                                   [elem_checkpoint](const element_checkpoint& e) { return e.first == elem_checkpoint; }))
                     checkpoints.emplace_back(elem_checkpoint, elem_checkpoint->create());
             }
         }
