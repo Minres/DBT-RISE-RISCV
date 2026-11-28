@@ -48,6 +48,7 @@
 #include <iss/semihosting/semihosting.h>
 #include <iss/vm_types.h>
 #include <limits>
+#include <memory>
 #include <sstream>
 #include <string>
 #include <unordered_map>
@@ -55,6 +56,7 @@
 #include <util/instance_logger.h>
 #include <util/ities.h>
 #include <util/logging.h>
+#include <util/pool_allocator.h>
 #include <util/sparse_array.h>
 
 namespace iss {
@@ -1110,6 +1112,11 @@ template <typename CORE> struct checkpoint_impl : checkpoint_if {
     : hart(hart) {}
 
     struct snapshot {
+        void* operator new(std::size_t) { return util::pool_allocator<sizeof(snapshot)>::get().allocate(); }
+
+        void operator delete(void* ptr) { util::pool_allocator<sizeof(snapshot)>::get().free(ptr); }
+
+        CORE& hart;
         decltype(std::declval<typename CORE::core>().reg) registers;
         hart_state<typename CORE::reg_t> state;
         typename CORE::csr_type csr;
@@ -1121,7 +1128,8 @@ template <typename CORE> struct checkpoint_impl : checkpoint_if {
         checkpoint_hndl memory;
 
         explicit snapshot(CORE& hart)
-        : registers(hart.reg)
+        : hart(hart)
+        , registers(hart.reg)
         , state(hart.state)
         , csr(hart.csr)
         , atomic_reservation(hart.atomic_reservation)
@@ -1138,7 +1146,41 @@ template <typename CORE> struct checkpoint_impl : checkpoint_if {
         , instret_offset(hart.instret_offset)
         , memory(hart.memories.create()) {}
 
-        void restore(CORE& hart) const {
+        snapshot() = delete;
+
+        snapshot(snapshot const &) = delete;
+
+        snapshot(snapshot&& o)
+        : hart(o.hart)
+        , registers(o.hart.reg)
+        , state(o.hart.state)
+        , csr(o.hart.csr)
+        , atomic_reservation(o.hart.atomic_reservation)
+        , mcycle_csr(o.hart.mcycle_csr)
+        , minstret_csr(o.hart.minstret_csr)
+        , mie_csr(o.hart.mie_csr)
+        , mip_csr(o.hart.mip_csr)
+        , mideleg_csr(o.hart.mideleg_csr)
+        , sie_csr(o.hart.sie_csr)
+        , sip_csr(o.hart.sip_csr)
+        , sideleg_csr(o.hart.sideleg_csr)
+        , fault_data(o.hart.fault_data)
+        , cycle_offset(o.hart.cycle_offset)
+        , instret_offset(o.hart.instret_offset)
+        , memory(std::exchange(o.memory, 0)) {}
+
+        snapshot& operator=(snapshot const&) = delete;
+
+        snapshot& operator=(snapshot &&) = delete;
+
+        ~snapshot() {
+            if(memory)
+                hart.memories.drop(memory);
+        }
+
+        void restore() const {
+            auto res = hart.memories.restore(memory);
+            assert(res && "hart.memories.restore(memory)");
             hart.reg = registers;
             hart.state = state;
             hart.csr = csr;
@@ -1155,13 +1197,11 @@ template <typename CORE> struct checkpoint_impl : checkpoint_if {
             hart.cycle_offset = cycle_offset;
             hart.instret_offset = instret_offset;
         }
+
     };
 
     checkpoint_hndl create() override {
-        const auto handle = next_handle;
-        snapshot ss{hart};
-        snapshots.try_emplace(handle, std::move(ss));
-        ++next_handle;
+        snapshots.try_emplace(++handle, std::make_unique<snapshot>(hart));
         return handle;
     }
 
@@ -1169,9 +1209,7 @@ template <typename CORE> struct checkpoint_impl : checkpoint_if {
         auto it = snapshots.find(handle);
         if(it == snapshots.end())
             return false;
-        if(!hart.memories.restore(it->second.memory))
-            return false;
-        it->second.restore(hart);
+        it->second->restore();
         return true;
     }
 
@@ -1179,14 +1217,13 @@ template <typename CORE> struct checkpoint_impl : checkpoint_if {
         auto it = snapshots.find(handle);
         if(it == snapshots.end())
             return false;
-        const auto success = hart.memories.drop(it->second.memory);
         snapshots.erase(it);
-        return success;
+        return true;
     }
 
     CORE& hart;
-    checkpoint_hndl next_handle{1};
-    std::unordered_map<checkpoint_hndl, snapshot> snapshots;
+    checkpoint_hndl handle{0};
+    std::unordered_map<checkpoint_hndl, std::unique_ptr<snapshot>> snapshots;
 };
 } // namespace arch
 } // namespace iss
