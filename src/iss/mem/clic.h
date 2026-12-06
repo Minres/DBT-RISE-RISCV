@@ -94,10 +94,18 @@ inline void write_reg_with_offset(uint32_t& reg, uint8_t offs, const uint8_t* co
 }
 } // namespace
 
+//! Interface between a CLIC implementation and the hart / SystemC adapter
 struct clic_if {
     virtual void configure(clic_config const& cfg) = 0;
+    //! an interrupt input of the CLIC changed
     virtual void trigger_irq(unsigned id, bool value) = 0;
+    //! true if an interrupt is pending in the CLIC (used to wake a hart sleeping in WFI)
     virtual bool irq_pending() = 0;
+    //! true while the CLIC (and not the CLINT mip/mie logic) arbitrates the interrupts of the hart
+    virtual bool in_clic_mode() const = 0;
+    //! id of the interrupt the hart has to service (arbitration result), -1 if there is none. Used by the hart's
+    //! check_interrupt() while in_clic_mode() is true.
+    virtual int32_t get_clic_irq_to_trigger() = 0;
     virtual ~clic_if() = default;
 };
 
@@ -151,6 +159,12 @@ template <typename PLAT> struct clic : public memory_elem, public clic_if {
         }
         return res;
     }
+
+    // CLIC vectored mode: mtvec.mode == 3
+    bool in_clic_mode() const override { return (hart_if.get_csr(arch::mtvec) & 0x3) == 3; }
+
+    // TODO: arbitrate pending/enabled interrupts based on the CLIC spec, none until then
+    int32_t get_clic_irq_to_trigger() override { return -1; }
 
     void configure(clic_config const& cfg) override {
         this->cfg = cfg;

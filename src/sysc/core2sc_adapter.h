@@ -64,6 +64,8 @@ public:
     using reg_t = typename PLAT::reg_t;
     using phys_addr_t = typename PLAT::phys_addr_t;
     using mutex_t = std::shared_mutex;
+    // the CLIC changed its state, re-run interrupt arbitration
+    util::delegate<void()> clic_update;
     core2sc_adapter(core_complex_if* owner)
     : owner(owner) {
         this->csr_rd_cb[iss::arch::time] = MK_CSR_RD_CB(read_time);
@@ -77,6 +79,7 @@ public:
         this->get_interrupt_execution = util::delegate<bool()>::from<this_class, &this_class::_get_interrupt_execution>(this);
         this->set_interrupt_execution = util::delegate<void(bool)>::from<this_class, &this_class::_set_interrupt_execution>(this);
         this->local_irq = util::delegate<void(short, bool)>::from<this_class, &this_class::_local_irq>(this);
+        this->clic_update = util::delegate<void()>::from<this_class, &this_class::_clic_update>(this);
         this->register_csr_rd = util::delegate<void(unsigned, rd_csr_f)>::from<this_class, &this_class::_register_csr_rd>(this);
         this->register_csr_wr = util::delegate<void(unsigned, wr_csr_f)>::from<this_class, &this_class::_register_csr_wr>(this);
 
@@ -87,6 +90,7 @@ public:
 
     void setup_clic(iss::mem::clic_if* c) {
         clic_ptr = c;
+        this->set_clic_ctrl(c);
         clic_ptr->configure(owner->get_clic_config());
     }
 
@@ -98,6 +102,7 @@ public:
         this->get_interrupt_execution = util::delegate<bool()>::from<this_class, &this_class::_get_interrupt_execution_mt>(this);
         this->set_interrupt_execution = util::delegate<void(bool)>::from<this_class, &this_class::_set_interrupt_execution_mt>(this);
         this->local_irq = util::delegate<void(short, bool)>::from<this_class, &this_class::_local_irq_mt>(this);
+        this->clic_update = util::delegate<void()>::from<this_class, &this_class::_clic_update_mt>(this);
         this->register_csr_rd = util::delegate<void(unsigned, rd_csr_f)>::from<this_class, &this_class::_register_csr_rd_mt>(this);
         this->register_csr_wr = util::delegate<void(unsigned, wr_csr_f)>::from<this_class, &this_class::_register_csr_wr_mt>(this);
     }
@@ -273,7 +278,7 @@ public:
         wfi_inst.store(true, std::memory_order_relaxed);
         std::function<void(void)> f = [this]() {
             auto start = sc_core::sc_time_stamp();
-            while((this->mip_csr & this->mie_csr) == 0 && !clic_ptr->irq_pending()) {
+            while((this->mip_csr & this->mie_csr) == 0 && (clic_ptr == nullptr || !clic_ptr->irq_pending())) {
                 sc_core::wait(this->wfi_evt | this->debugger_stop_evt);
                 bool is_debugger_stop_evt = this->debugger_stop_evt.triggered();
                 if(is_debugger_stop_evt)
@@ -333,9 +338,7 @@ private:
     }
 
     void _local_irq(short id, bool value) {
-        reg_t res;
-        this->read_csr(iss::arch::mtval, res);
-        if((res & 0x3) != 3 || clic_ptr == nullptr) { // CLINT mode
+        if(clic_ptr == nullptr || !clic_ptr->in_clic_mode()) { // CLINT mode
             assert(id < this->max_clint_irq_num && "CLINT irq id exceeds what the hart supports");
             uint64_t const mask = 1ULL << id;
             if(value) {
@@ -362,6 +365,18 @@ private:
     void _local_irq_mt(short id, bool value) {
         std::unique_lock<mutex_t> lock(sync_mtx);
         _local_irq(id, value);
+    }
+
+    // The CLIC changed its state: re-arbitrate (check_interrupt() asks the CLIC) and wake a pending WFI.
+    void _clic_update() {
+        this->check_interrupt();
+        if(clic_ptr && clic_ptr->irq_pending())
+            wfi_evt.notify();
+    }
+
+    void _clic_update_mt() {
+        std::unique_lock<mutex_t> lock(sync_mtx);
+        _clic_update();
     }
 
     void _register_csr_rd(unsigned addr, rd_csr_f cb) {
