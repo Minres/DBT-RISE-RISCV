@@ -60,6 +60,9 @@
 #include <util/sparse_array.h>
 
 namespace iss {
+namespace mem {
+struct clic_if; // defined in iss/mem/clic.h
+}
 namespace arch {
 
 enum features_e { FEAT_NONE, FEAT_EXT_N = 1, FEAT_DEBUG = 2, FEAT_AIA = 4 };
@@ -1022,6 +1025,10 @@ template <typename BASE> struct riscv_hart_common : public BASE, public mem::mem
 
     void set_next(mem::memory_if mem_if) override { memory = mem_if; };
 
+    //! Delegates interrupt arbitration to the CLIC while it is in CLIC mode (see clic_if::in_clic_mode()), the regular
+    //! mip/mie arbitration of check_interrupt() applies otherwise.
+    void set_clic_ctrl(mem::clic_if* c) { clic_ctrl = c; }
+
     void set_max_irq_num(unsigned i) { mcause_max_irq = std::max(1u << util::ilog2(i), 16u); }
 
     void set_clint_irq_num(unsigned num) {
@@ -1105,6 +1112,8 @@ protected:
     // AIA adds mieh/miph on RV32, so a hart with FEAT_AIA may raise this to 64
     unsigned max_clint_irq_num{traits<BASE>::XLEN};
     uint64_t clint_custom_irq_mask{0xffff};
+    // external interrupt arbiter, used instead of mip/mie while in CLIC mode
+    mem::clic_if* clic_ctrl{nullptr};
 };
 
 template <typename CORE> struct checkpoint_impl : checkpoint_if {
