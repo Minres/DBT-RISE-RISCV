@@ -72,12 +72,13 @@ private:
                "Only physical addresses are expected in memory_with_htif");
         mem_type& mem = addr.space == iss::arch::traits<PLAT>::IMEM ? memories[iss::arch::traits<PLAT>::MEM] : memories[addr.space];
         if(mem.is_allocated(addr.val)) {
-            const auto& p = mem(addr.val / mem.page_size);
-            auto offs = addr.val & mem.page_addr_mask;
-            if((offs + length) > mem.page_size) {
-                auto first_part = mem.page_size - offs;
+            const auto page_index = addr.val / mem_type::PAGE_SIZE;
+            const auto& p = mem(page_index);
+            const auto offs = addr.val & mem_type::PAGE_ADDR_MASK;
+            if((offs + length) > mem_type::PAGE_SIZE) {
+                auto first_part = mem_type::PAGE_SIZE - offs;
                 std::copy(p.data() + offs, p.data() + offs + first_part, data);
-                const auto& p2 = mem((addr.val / mem.page_size) + 1);
+                const auto& p2 = mem(page_index + 1);
                 std::copy(p2.data(), p2.data() + length - first_part, data + first_part);
             } else {
                 std::copy(p.data() + offs, p.data() + offs + length, data);
@@ -94,12 +95,13 @@ private:
         assert((addr.type == iss::address_type::PHYSICAL || is_debug(addr.access)) &&
                "Only physical addresses are expected in memory_with_htif");
         mem_type& mem = addr.space == iss::arch::traits<PLAT>::IMEM ? memories[iss::arch::traits<PLAT>::MEM] : memories[addr.space];
-        auto& p = mem(addr.val / mem.page_size);
-        auto offs = addr.val & mem.page_addr_mask;
-        if((offs + length) > mem.page_size) {
-            auto first_part = mem.page_size - offs;
+        const auto page_index = addr.val / mem_type::PAGE_SIZE;
+        auto& p = mem(page_index);
+        const auto offs = addr.val & mem_type::PAGE_ADDR_MASK;
+        if((offs + length) > mem_type::PAGE_SIZE) {
+            auto first_part = mem_type::PAGE_SIZE - offs;
             std::copy(data, data + first_part, p.data() + offs);
-            auto& p2 = mem((addr.val / mem.page_size) + 1);
+            auto& p2 = mem(page_index + 1);
             std::copy(data + first_part, data + length, p2.data());
         } else {
             std::copy(data, data + length, p.data() + offs);
