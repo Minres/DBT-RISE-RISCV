@@ -9,7 +9,41 @@
             "type": "cppdbg",
             "request": "launch",
             "program": "${workspaceFolder}/build/Debug/riscv-sim",
-            "args": ["--isa", "?"],
+            "args": [
+                "--isa",
+                "?"
+            ],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Set Disassembly Flavor to Intel",
+                    "text": "-gdb-set disassembly-flavor intel",
+                    "ignoreFailures": true
+                }
+            ]
+        },
+        {
+            "name": "(gdb) riscv-sim pmp_top_sector_test",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/Debug/riscv-sim",
+            "args": [
+                "-f",
+                "pmp_top_sector_test",
+                "--isa",
+                "rv64gc_mp_64",
+                "--backend",
+                "interp"
+            ],
             "stopAtEntry": false,
             "cwd": "${workspaceFolder}",
             "environment": [],
@@ -34,6 +68,5 @@
             "name": "DBT-RISE-RISCV ISS",
             "program": "${workspaceFolder}/build/Debug/riscv-sim"
         }
-
     ]
 }
