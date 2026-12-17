@@ -10,7 +10,11 @@ class Pkg(ConanFile):
         "CMakeDeps",
         "CMakeToolchain",
     )
+    options = {"with_asmjit": [True, False], "with_llvm": [True, False], "with_systemc": [True, False]}
     default_options = {
+        "with_asmjit": True,
+        "with_llvm": False,
+        "with_systemc": False,
         "llvm-core/*:targets": "X86",
         "boost/*:fPIC": "True",
         "boost/*:header_only": "False",
@@ -44,10 +48,11 @@ class Pkg(ConanFile):
         self.requires("yaml-cpp/0.9.0")
         self.requires("jsoncpp/1.9.6")
         self.requires("zlib/1.3.1")
-        self.requires("asmjit/cci.20240531")
-        if "WITH_LLVM" in os.environ:
+        if self.options.with_asmjit:
+            self.requires("asmjit/cci.20240531")
+        if self.options.with_llvm:
             self.requires("llvm-core/19.1.7")
-        if "WITH_SYSTEMC" in os.environ:
+        if self.options.with_systemc:
             self.requires("systemc/3.0.1", override=True)
             self.requires("systemc-cci/1.0.0")
             self.requires("gtest/1.15.0")

@@ -11,6 +11,11 @@ option(OPTIMIZE_FOR_NATIVE "Build with -march=native" OFF)
 option(NO_GENERIC_CORES "Leave out the generic cores to improve build times" OFF)
 option(DBT_RISE_RISCV_ENABLE_VECTOR "Build RISC-V vector cores and VMs" ON)
 option(DBT_RISE_RISCV_BUILD_SC_TESTS "Build the GoogleTest suite for the SystemC wrapper (needs SystemC, CCI and GTest)" OFF)
+option(WITH_TCC "Build TCC backend" ON)
+option(WITH_LLVM "Build LLVM backend" OFF)
+option(WITH_SYSTEM_LLVM "Use system-installed LLVM (llvm-dev from apt) instead of Conan-built" OFF)
+option(WITH_ASMJIT "Build ASMJIT backend" ON)
+
 include(GNUInstallDirs)
 include(flink)
 
@@ -24,7 +29,28 @@ if(OPTIMIZE_FOR_NATIVE AND COMPILER_SUPPORTS_MARCH_NATIVE)
     set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -march=native")
 endif()
 
-option(WITH_SYSTEM_LLVM "Use system-installed LLVM (llvm-dev from apt) instead of Conan-built" OFF)
+# The Conan provider installs dependencies at the first find_package() call.
+if(WITH_ASMJIT)
+    set(CONAN_WITH_ASMJIT True)
+else()
+    set(CONAN_WITH_ASMJIT False)
+endif()
+if(WITH_LLVM AND NOT WITH_SYSTEM_LLVM)
+    set(CONAN_WITH_LLVM True)
+else()
+    set(CONAN_WITH_LLVM False)
+endif()
+if(DBT_RISE_RISCV_BUILD_SC_TESTS)
+    set(CONAN_WITH_SYSTEMC True)
+else()
+    set(CONAN_WITH_SYSTEMC False)
+endif()
+list(APPEND CONAN_INSTALL_ARGS
+    "-o:h" "with_asmjit=${CONAN_WITH_ASMJIT}"
+    "-o:h" "with_llvm=${CONAN_WITH_LLVM}"
+    "-o:h" "with_systemc=${CONAN_WITH_SYSTEMC}"
+)
+
 set(LLVM_MAJOR_VERSION "19" CACHE STRING "System LLVM major version when WITH_SYSTEM_LLVM=ON")
 if(WITH_SYSTEM_LLVM)
     set(LLVM_DIR "/usr/lib/llvm-${LLVM_MAJOR_VERSION}/lib/cmake/llvm" CACHE PATH "" FORCE)
@@ -50,7 +76,7 @@ if(NOT TARGET dbt-rise-core)
     FetchContent_Declare(
         dbt_rise_core_git
         GIT_REPOSITORY "https://github.com/Minres/DBT-RISE-Core.git"
-        GIT_TAG 3773c8b
+        GIT_TAG 6259456
         GIT_SHALLOW OFF
         UPDATE_DISCONNECTED NOT ${UPDATE_EXTERNAL_PROJECT} # When enabled, this option causes the update step to be skipped.
     )
@@ -66,7 +92,7 @@ find_package(yaml-cpp)
 find_package(Boost COMPONENTS coroutine REQUIRED)
 
 if(CMAKE_PROJECT_NAME STREQUAL "dbt-rise-riscv")
-    set(CLANG_FORMAT_EXCLUDE_PATTERNS /build/ /.direnv/ softfloat/ /contrib/)
+    set(CLANG_FORMAT_EXCLUDE_PATTERNS build .direnv softfloat contrib)
     find_package(ClangFormat)
 else()
     set(CLANG_FORMAT_EXCLUDE_PATTERNS ${CLANG_FORMAT_EXCLUDE_PATTERNS} /build/ /.direnv/ softfloat/ PARENT_SCOPE)
