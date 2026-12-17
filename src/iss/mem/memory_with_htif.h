@@ -35,25 +35,42 @@
 #ifndef _MEMORY_WITH_HTIF_
 #define _MEMORY_WITH_HTIF_
 
-#include "iss/arch/riscv_hart_common.h"
-#include "iss/arch/traits.h"
 #include "iss/vm_types.h"
 #include "memory_if.h"
-#include <array>
 #include <cstdlib>
+#include <iss/arch/riscv_hart_common.h>
+#include <iss/arch/traits.h>
+#include <iss/vm_types.h>
 #include <util/logging.h>
 #include <util/sparse_array.h>
 
 namespace iss {
 namespace mem {
-template <typename PLAT> struct neumann_memory_with_htif : public memory_elem {
-    using this_class = neumann_memory_with_htif<PLAT>;
+/**
+ * @brief Sparse memory with host-target interface (HTIF) support.
+ *
+ * @note The effective size of the memory is limited to 16GiB. This is the maximum addressable range for a 32bit system.
+ * For larger addresses a wrap around will happen.
+ *
+ * Maps instruction accesses to the main memory space while maintaining separate
+ * storage for other address spaces. Accepts physical addresses or debug accesses,
+ * allocates pages on writes, and returns random bytes for reads from unallocated
+ * pages. Writes to the hart's tohost address invoke its HTIF handler.
+ *
+ * This is a leaf memory element and does not provide checkpoint support.
+ *
+ * @tparam PLAT Platform type providing register types and architecture traits.
+ */
+template <typename PLAT> struct memory_with_htif : public memory_elem {
+    using this_class = memory_with_htif<PLAT>;
     using reg_t = typename PLAT::reg_t;
+    // the maximum size of the embedded memory (16GiB)
+    static constexpr uint64_t MAX_MEMORY_SIZE = 1ull << 34;
 
-    neumann_memory_with_htif(arch::priv_if<reg_t> hart_if)
+    memory_with_htif(arch::priv_if<reg_t> hart_if)
     : hart_if(hart_if) {}
 
-    ~neumann_memory_with_htif() = default;
+    ~memory_with_htif() = default;
 
     memory_if get_mem_if() override {
         return memory_if{.rd_mem{util::delegate<rd_mem_func_sig>::from<this_class, &this_class::read_mem>(this)},
@@ -71,21 +88,24 @@ private:
         assert((addr.type == iss::address_type::PHYSICAL || is_debug(addr.access)) &&
                "Only physical addresses are expected in memory_with_htif");
         mem_type& mem = addr.space == iss::arch::traits<PLAT>::IMEM ? memories[iss::arch::traits<PLAT>::MEM] : memories[addr.space];
-        if(mem.is_allocated(addr.val)) {
-            const auto& p = mem(addr.val / mem.page_size);
-            auto offs = addr.val & mem.page_addr_mask;
-            if((offs + length) > mem.page_size) {
-                auto first_part = mem.page_size - offs;
-                std::copy(p.data() + offs, p.data() + offs + first_part, data);
-                const auto& p2 = mem((addr.val / mem.page_size) + 1);
-                std::copy(p2.data(), p2.data() + length - first_part, data + first_part);
+        auto mem_size = addr.space == iss::arch::traits<PLAT>::IMEM ? arch::traits<PLAT>::mem_sizes[iss::arch::traits<PLAT>::MEM]
+                                                                    : arch::traits<PLAT>::mem_sizes[addr.space];
+        auto start_addr = addr.val;
+        auto end_addr = start_addr + (length - 1);
+        if(end_addr < start_addr /* 64bit wrap around */ || (start_addr + length) > mem_size)
+            return iss::Err;
+        start_addr &= MAX_MEMORY_SIZE - 1;
+        for(size_t offset = 0; offset < length;) {
+            const auto address = start_addr + offset;
+            const auto page_offset = address & mem_type::PAGE_ADDR_MASK;
+            const auto count = std::min<uint64_t>(length - offset, mem_type::PAGE_SIZE - page_offset);
+            if(mem.is_allocated(address)) {
+                const auto& page = mem(address / mem_type::PAGE_SIZE);
+                std::copy_n(page.data() + page_offset, count, data + offset);
             } else {
-                std::copy(p.data() + offs, p.data() + offs + length, data);
+                std::generate_n(data + offset, count, [] { return std::rand() % 256; });
             }
-        } else {
-            // no allocated page so return randomized data
-            for(size_t i = 0; i < length; i++)
-                data[i] = std::rand() % 256;
+            offset += count;
         }
         return iss::Ok;
     }
@@ -94,18 +114,23 @@ private:
         assert((addr.type == iss::address_type::PHYSICAL || is_debug(addr.access)) &&
                "Only physical addresses are expected in memory_with_htif");
         mem_type& mem = addr.space == iss::arch::traits<PLAT>::IMEM ? memories[iss::arch::traits<PLAT>::MEM] : memories[addr.space];
-        auto& p = mem(addr.val / mem.page_size);
-        auto offs = addr.val & mem.page_addr_mask;
-        if((offs + length) > mem.page_size) {
-            auto first_part = mem.page_size - offs;
-            std::copy(data, data + first_part, p.data() + offs);
-            auto& p2 = mem((addr.val / mem.page_size) + 1);
-            std::copy(data + first_part, data + length, p2.data());
-        } else {
-            std::copy(data, data + length, p.data() + offs);
-        }
+        auto mem_size = addr.space == iss::arch::traits<PLAT>::IMEM ? arch::traits<PLAT>::mem_sizes[iss::arch::traits<PLAT>::MEM]
+                                                                    : arch::traits<PLAT>::mem_sizes[addr.space];
         if(addr.val == hart_if.tohost) {
             return hart_if.exec_htif(data, length);
+        }
+        auto start_addr = addr.val;
+        auto end_addr = start_addr + (length - 1);
+        if(end_addr < start_addr /* 64bit wrap around */ || (start_addr + length) > mem_size)
+            return iss::Err;
+        start_addr &= MAX_MEMORY_SIZE - 1;
+        for(size_t offset = 0; offset < length;) {
+            const auto address = start_addr + offset;
+            const auto page_offset = address & mem_type::PAGE_ADDR_MASK;
+            const auto count = std::min<uint64_t>(length - offset, mem_type::PAGE_SIZE - page_offset);
+            auto& page = mem(address / mem_type::PAGE_SIZE);
+            std::copy_n(data + offset, count, page.data() + page_offset);
+            offset += count;
         }
         return iss::Ok;
     }
@@ -115,7 +140,7 @@ protected:
     // have the largest possible size. Memory footprint should still be small as it
     // a sparse array
     using mem_type = util::sparse_array < uint8_t,
-          arch::traits<PLAT>::max_mem_size<1ull << 36 ? arch::traits<PLAT>::max_mem_size : (1ull << 36)>;
+          arch::traits<PLAT>::max_mem_size<MAX_MEMORY_SIZE ? arch::traits<PLAT>::max_mem_size : MAX_MEMORY_SIZE>;
     std::array<mem_type, arch::traits<PLAT>::mem_sizes.size()> memories{};
     arch::priv_if<reg_t> hart_if;
 };

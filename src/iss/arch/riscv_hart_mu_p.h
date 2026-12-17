@@ -111,7 +111,7 @@ protected:
     iss::status write_edeleg(unsigned addr, uint64_t val);
 
     void check_interrupt();
-    mem::neumann_memory_with_htif<BASE> default_mem;
+    mem::memory_with_htif<BASE> default_mem;
 };
 
 template <typename BASE, features_e FEAT>

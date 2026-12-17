@@ -122,7 +122,7 @@ protected:
 
     void check_interrupt();
     mem::mmu<BASE> mmu;
-    mem::neumann_memory_with_htif<BASE> default_mem;
+    mem::memory_with_htif<BASE> default_mem;
 };
 
 template <typename BASE, features_e FEAT>

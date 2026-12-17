@@ -25,13 +25,13 @@ static constexpr std::array<instruction_descriptor, 2> instr_descr = {{//{16, 0b
                                                                        {16, 0b1000010001000000, 0b1111110001000011, opcode_e::C__LH}}};
 
 int main(int argc, char* argv[]) {
-    iss::decoder<uint64_t, 2> instr_decoder(nonstd::span{[]() {
+    iss::decoder<uint64_t, 2> instr_decoder{nonstd::span{[]() {
         std::vector<iss::generic_instruction_descriptor> g_instr_descr;
         g_instr_descr.reserve(instr_descr.size());
         for(uint32_t i = 0; i < instr_descr.size(); ++i)
             g_instr_descr.emplace_back(iss::generic_instruction_descriptor{instr_descr[i].value, instr_descr[i].mask, i});
         return g_instr_descr;
-    }()});
+    }()}};
 
     std::ofstream json_out{"idecode_tree.json"};
     json_out << instr_decoder.print_tree_as_json();

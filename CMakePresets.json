@@ -33,6 +33,16 @@
             }
         },
         {
+            "name": "DebugWithSystemC",
+            "inherits": "Base",
+            "displayName": "DebugWithSystemC build",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "DBT_RISE_RISCV_BUILD_SC_TESTS": "ON",
+                "DBT_RISE_RISCV_ENABLE_VECTOR": "OFF"
+            }
+        },
+        {
             "name": "RelWithDebInfo",
             "inherits": "Base",
             "displayName": "RelWithDebInfo build",
@@ -46,6 +56,16 @@
             "displayName": "Release build",
             "cacheVariables": {
                 "CMAKE_BUILD_TYPE": "Release"
+            }
+        },
+        {
+            "name": "ReleaseWithSystemC",
+            "inherits": "Base",
+            "displayName": "ReleaseWithSystemC build",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "DBT_RISE_RISCV_BUILD_SC_TESTS": "ON",
+                "DBT_RISE_RISCV_ENABLE_VECTOR": "OFF"
             }
         }
     ]
