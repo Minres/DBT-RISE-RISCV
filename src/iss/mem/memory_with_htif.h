@@ -39,6 +39,7 @@
 #include "iss/arch/traits.h"
 #include "iss/vm_types.h"
 #include "memory_if.h"
+#include <algorithm>
 #include <array>
 #include <cstdlib>
 #include <util/logging.h>
@@ -71,22 +72,17 @@ private:
         assert((addr.type == iss::address_type::PHYSICAL || is_debug(addr.access)) &&
                "Only physical addresses are expected in memory_with_htif");
         mem_type& mem = addr.space == iss::arch::traits<PLAT>::IMEM ? memories[iss::arch::traits<PLAT>::MEM] : memories[addr.space];
-        if(mem.is_allocated(addr.val)) {
-            const auto page_index = addr.val / mem_type::PAGE_SIZE;
-            const auto& p = mem(page_index);
-            const auto offs = addr.val & mem_type::PAGE_ADDR_MASK;
-            if((offs + length) > mem_type::PAGE_SIZE) {
-                auto first_part = mem_type::PAGE_SIZE - offs;
-                std::copy(p.data() + offs, p.data() + offs + first_part, data);
-                const auto& p2 = mem(page_index + 1);
-                std::copy(p2.data(), p2.data() + length - first_part, data + first_part);
+        for(size_t offset = 0; offset < length;) {
+            const auto address = addr.val + offset;
+            const auto page_offset = address & mem_type::PAGE_ADDR_MASK;
+            const auto count = std::min<uint64_t>(length - offset, mem_type::PAGE_SIZE - page_offset);
+            if(mem.is_allocated(address)) {
+                const auto& page = mem(address / mem_type::PAGE_SIZE);
+                std::copy_n(page.data() + page_offset, count, data + offset);
             } else {
-                std::copy(p.data() + offs, p.data() + offs + length, data);
+                std::generate_n(data + offset, count, [] { return std::rand() % 256; });
             }
-        } else {
-            // no allocated page so return randomized data
-            for(size_t i = 0; i < length; i++)
-                data[i] = std::rand() % 256;
+            offset += count;
         }
         return iss::Ok;
     }
@@ -95,16 +91,13 @@ private:
         assert((addr.type == iss::address_type::PHYSICAL || is_debug(addr.access)) &&
                "Only physical addresses are expected in memory_with_htif");
         mem_type& mem = addr.space == iss::arch::traits<PLAT>::IMEM ? memories[iss::arch::traits<PLAT>::MEM] : memories[addr.space];
-        const auto page_index = addr.val / mem_type::PAGE_SIZE;
-        auto& p = mem(page_index);
-        const auto offs = addr.val & mem_type::PAGE_ADDR_MASK;
-        if((offs + length) > mem_type::PAGE_SIZE) {
-            auto first_part = mem_type::PAGE_SIZE - offs;
-            std::copy(data, data + first_part, p.data() + offs);
-            auto& p2 = mem(page_index + 1);
-            std::copy(data + first_part, data + length, p2.data());
-        } else {
-            std::copy(data, data + length, p.data() + offs);
+        for(size_t offset = 0; offset < length;) {
+            const auto address = addr.val + offset;
+            const auto page_offset = address & mem_type::PAGE_ADDR_MASK;
+            const auto count = std::min<uint64_t>(length - offset, mem_type::PAGE_SIZE - page_offset);
+            auto& page = mem(address / mem_type::PAGE_SIZE);
+            std::copy_n(data + offset, count, page.data() + page_offset);
+            offset += count;
         }
         if(addr.val == hart_if.tohost) {
             return hart_if.exec_htif(data, length);
