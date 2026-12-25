@@ -81,8 +81,8 @@ public:
 
     void enable_disass(bool enable) { riscv_hart_common<BASE>::enable_disass_output(enable); }
 
-    iss::status read(const addr_t& addr, const unsigned length, uint8_t* const data);
-    iss::status write(const addr_t& addr, const unsigned length, const uint8_t* const data);
+    iss::status read_impl(const addr_t& addr, const unsigned length, uint8_t* const data);
+    iss::status write_impl(const addr_t& addr, const unsigned length, const uint8_t* const data);
 
     uint64_t enter_trap(uint64_t flags) override { return riscv_hart_m_p::enter_trap(flags, this->fault_data, this->fault_data); }
     uint64_t enter_trap(uint64_t flags, uint64_t addr, uint64_t instr) override;
@@ -126,14 +126,14 @@ riscv_hart_m_p<BASE, FEAT>::riscv_hart_m_p()
         this->csr_rd_cb[mieh] = MK_CSR_RD_CB(read_ie);
         this->csr_wr_cb[mieh] = MK_CSR_WR_CB(write_ie);
     }
-    this->rd_func = util::delegate<arch_if::rd_func_sig>::from<this_class, &this_class::read>(this);
-    this->wr_func = util::delegate<arch_if::wr_func_sig>::from<this_class, &this_class::write>(this);
+    this->rd_func = util::delegate<typename core::rd_func_sig>::template from<this_class, &this_class::read_impl>(this);
+    this->wr_func = util::delegate<typename core::wr_func_sig>::template from<this_class, &this_class::write_impl>(this);
     this->memories.root(*this);
     this->memories.append(default_mem);
 }
 
 template <typename BASE, features_e FEAT>
-iss::status riscv_hart_m_p<BASE, FEAT>::read(const addr_t& a, const unsigned length, uint8_t* const data) {
+iss::status riscv_hart_m_p<BASE, FEAT>::read_impl(const addr_t& a, const unsigned length, uint8_t* const data) {
     auto& addr = a.val;
     auto& space = a.space;
     auto& access = a.access;
@@ -217,7 +217,7 @@ iss::status riscv_hart_m_p<BASE, FEAT>::read(const addr_t& a, const unsigned len
 }
 
 template <typename BASE, features_e FEAT>
-iss::status riscv_hart_m_p<BASE, FEAT>::write(const addr_t& a, const unsigned length, const uint8_t* const data) {
+iss::status riscv_hart_m_p<BASE, FEAT>::write_impl(const addr_t& a, const unsigned length, const uint8_t* const data) {
     auto& addr = a.val;
     auto& space = a.space;
     auto& access = a.access;

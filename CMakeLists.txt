@@ -76,7 +76,7 @@ if(NOT TARGET dbt-rise-core)
     FetchContent_Declare(
         dbt_rise_core_git
         GIT_REPOSITORY "https://github.com/Minres/DBT-RISE-Core.git"
-        GIT_TAG 6259456
+        GIT_TAG d4bf032315af09d45a9b9298f7d2fb3cc62dcb21
         GIT_SHALLOW OFF
         UPDATE_DISCONNECTED NOT ${UPDATE_EXTERNAL_PROJECT} # When enabled, this option causes the update step to be skipped.
     )
@@ -296,18 +296,18 @@ install(TARGETS riscv-sim
 )
 
 if(BUILD_TESTING)
-    # ... CMake code to create tests ...
+    set(HELLO_TEST_ELF "${CMAKE_CURRENT_SOURCE_DIR}/contrib/fw/hello-world/prebuilt/hello.elf")
     add_test(NAME riscv-sim-interp
-        COMMAND riscv-sim -f ${CMAKE_BINARY_DIR}/../../Firmwares/hello-world/hello --backend interp)
+        COMMAND riscv-sim -f "${HELLO_TEST_ELF}" --backend interp)
 
     if(WITH_LLVM)
         add_test(NAME riscv-sim-llvm
-            COMMAND riscv-sim -f ${CMAKE_BINARY_DIR}/../../Firmwares/hello-world/hello --backend llvm)
+            COMMAND riscv-sim -f "${HELLO_TEST_ELF}" --backend llvm)
     endif()
 
     if(WITH_ASMJIT)
         add_test(NAME riscv-sim-asmjit
-            COMMAND riscv-sim -f ${CMAKE_BINARY_DIR}/../../Firmwares/hello-world/hello --backend asmjit)
+            COMMAND riscv-sim -f "${HELLO_TEST_ELF}" --backend asmjit)
     endif()
 endif()
 

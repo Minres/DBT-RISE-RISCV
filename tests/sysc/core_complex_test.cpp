@@ -3,8 +3,11 @@
 #include "testbench.h"
 
 #include <gtest/gtest.h>
+#include <cstddef>
+#include <cstdint>
 #include <memory>
 #include <tlm>
+#include <tuple>
 
 namespace {
 
@@ -56,6 +59,14 @@ TEST_F(CoreComplexTest, RunsAProgramFromTheResetAddress) {
     EXPECT_GT(loop_count(), 0u);
 }
 
+TEST_F(CoreComplexTest, RunsAProgramWithDmiDisabled) {
+    tb->cpu.disable_dmi.set_value(true);
+    sc_start(sc_time(100, SC_US));
+
+    EXPECT_EQ(start_count(), 1u);
+    EXPECT_GT(loop_count(), 0u);
+}
+
 TEST_F(CoreComplexTest, RunsAProgramOnAnRv32imacCoreWithPmpAndAia) {
     tb->cpu.core_type.set_value("rv32imac_mp_aia");
     sc_start(sc_time(100, SC_US));
@@ -99,6 +110,70 @@ TEST_F(CoreComplexTest, RestartsAtTheResetAddressAfterAResetWhileRunning) {
 
 constexpr uint64_t trap_handler_addr = 0x100;
 constexpr int32_t mcause_addr = 0x408;
+constexpr uint32_t unknown_word = 0xffffffff;
+constexpr uint64_t unknown_pc = 8;
+constexpr uint64_t resume_pc = 16;
+constexpr int32_t handled_addr = 0x40c;
+
+struct unknown_instruction_testbench : testbench {
+    enum class handler_mode { absent, accept, reject };
+
+    explicit unknown_instruction_testbench(handler_mode mode)
+    : testbench("tb")
+    , mode(mode) {
+        using namespace rv32;
+        load(reset_address, {addi(5, 0, trap_handler_addr), csrrw(0, 0x305, 5), unknown_word, jal(0, 0),
+                             addi(6, 0, 1), sw(6, handled_addr, 0), jal(0, 0)});
+        load(trap_handler_addr, {csrrs(6, 0x342, 0), sw(6, mcause_addr, 0), jal(0, 0)});
+    }
+
+    unsigned calls{0};
+
+private:
+    void end_of_elaboration() override {
+        if(mode != handler_mode::absent) {
+            using delegate = util::delegate<iss::arch_if::unknown_instr_cb_t>;
+            cpu.register_unknown_instr_handler(
+                delegate::from<unknown_instruction_testbench, &unknown_instruction_testbench::handle>(this));
+        }
+    }
+
+    std::tuple<bool, uint64_t> handle(iss::arch_if*, uint64_t pc, std::size_t length, const uint8_t* data) {
+        ++calls;
+        EXPECT_EQ(pc, unknown_pc);
+        EXPECT_EQ(length, sizeof(unknown_word));
+        EXPECT_EQ(data[0], 0xffu);
+        return {mode == handler_mode::accept, resume_pc};
+    }
+
+    handler_mode mode;
+};
+
+class UnknownInstructionTest : public SystemCTestFixture {
+protected:
+    void run(unknown_instruction_testbench::handler_mode mode, unsigned calls, unsigned cause, unsigned handled) {
+        tlm::tlm_global_quantum::instance().set(sc_time(1, SC_US));
+        unknown_instruction_testbench tb(mode);
+        sc_start(sc_time(100, SC_US));
+
+        EXPECT_EQ(tb.calls, calls);
+        EXPECT_EQ(tb.read_word(mcause_addr), cause);
+        EXPECT_EQ(tb.read_word(handled_addr), handled);
+    }
+};
+
+TEST_F(UnknownInstructionTest, TrapsWhenNoHandlerIsRegistered) {
+    run(unknown_instruction_testbench::handler_mode::absent, 0, 2, 0);
+}
+
+TEST_F(UnknownInstructionTest, ResumesAtThePcReturnedByTheHandler) {
+    run(unknown_instruction_testbench::handler_mode::accept, 1, 0, 1);
+}
+
+TEST_F(UnknownInstructionTest, TrapsWhenTheHandlerRejectsTheInstruction) {
+    run(unknown_instruction_testbench::handler_mode::reject, 1, 2, 0);
+}
+
 constexpr unsigned upper_local_irq = 40;
 
 // Enables only upper_local_irq through mieh, then spins. The trap handler
