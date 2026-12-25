@@ -91,8 +91,8 @@ public:
 
     void enable_disass(bool enable) { riscv_hart_common<BASE>::enable_disass_output(enable); }
 
-    iss::status read(const addr_t& addr, const unsigned length, uint8_t* const data);
-    iss::status write(const addr_t& addr, const unsigned length, const uint8_t* const data);
+    iss::status read_impl(const addr_t& addr, const unsigned length, uint8_t* const data);
+    iss::status write_impl(const addr_t& addr, const unsigned length, const uint8_t* const data);
 
     uint64_t enter_trap(uint64_t flags) override { return riscv_hart_msu_vp::enter_trap(flags, this->fault_data, this->fault_data); }
     uint64_t enter_trap(uint64_t flags, uint64_t addr, uint64_t instr) override;
@@ -195,8 +195,8 @@ riscv_hart_msu_vp<BASE, FEAT>::riscv_hart_msu_vp()
         this->csr_wr_cb[midelegh] = MK_CSR_WR_CB(write_ideleg);
     }
 
-    this->rd_func = util::delegate<arch_if::rd_func_sig>::from<this_class, &this_class::read>(this);
-    this->wr_func = util::delegate<arch_if::wr_func_sig>::from<this_class, &this_class::write>(this);
+    this->rd_func = util::delegate<typename core::rd_func_sig>::template from<this_class, &this_class::read_impl>(this);
+    this->wr_func = util::delegate<typename core::wr_func_sig>::template from<this_class, &this_class::write_impl>(this);
     this->set_next(mmu.get_mem_if());
     this->memories.root(mmu);
     this->memories.append(default_mem);
@@ -204,7 +204,7 @@ riscv_hart_msu_vp<BASE, FEAT>::riscv_hart_msu_vp()
 }
 
 template <typename BASE, features_e FEAT>
-iss::status riscv_hart_msu_vp<BASE, FEAT>::read(const addr_t& a, const unsigned length, uint8_t* const data) {
+iss::status riscv_hart_msu_vp<BASE, FEAT>::read_impl(const addr_t& a, const unsigned length, uint8_t* const data) {
     auto& addr = a.val;
     auto& space = a.space;
     auto& access = a.access;
@@ -293,7 +293,7 @@ iss::status riscv_hart_msu_vp<BASE, FEAT>::read(const addr_t& a, const unsigned 
 }
 
 template <typename BASE, features_e FEAT>
-iss::status riscv_hart_msu_vp<BASE, FEAT>::write(const addr_t& a, const unsigned length, const uint8_t* const data) {
+iss::status riscv_hart_msu_vp<BASE, FEAT>::write_impl(const addr_t& a, const unsigned length, const uint8_t* const data) {
     auto& addr = a.val;
     auto& space = a.space;
     auto& access = a.access;
@@ -723,7 +723,7 @@ template <typename BASE, features_e FEAT> uint64_t riscv_hart_msu_vp<BASE, FEAT>
     if(trap_id != 0) {
         if((xtvec & 0x3UL) == 3UL) {
             reg_t data;
-            auto ret = read({address_type::VIRTUAL, access_type::READ, traits<BASE>::MEM, this->csr[mtvt]}, sizeof(reg_t),
+            auto ret = read_impl({address_type::VIRTUAL, access_type::READ, traits<BASE>::MEM, this->csr[mtvt]}, sizeof(reg_t),
                             reinterpret_cast<uint8_t*>(&data));
             if(ret == iss::Err)
                 return this->reg.PC;

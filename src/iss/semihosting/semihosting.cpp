@@ -38,8 +38,10 @@
 #include <cerrno>
 #include <chrono>
 #include <cstdint>
+#include <iomanip>
 #include <iss/vm_types.h>
 #include <map>
+#include <sstream>
 #include <stdexcept>
 // explanation of syscalls can be found at https://github.com/SpinalHDL/openocd_riscv/blob/riscv_spinal/src/target/semihosting_common.h
 

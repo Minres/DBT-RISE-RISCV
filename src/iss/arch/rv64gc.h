@@ -34,14 +34,14 @@
 #define _RV64GC_H_
 // clang-format off
 #include <array>
+#include <iss/arch/delegate_arch_if.h>
 #include <iss/arch/traits.h>
-#include <iss/arch_if.h>
 #include <iss/vm_if.h>
 
 namespace iss {
 namespace arch {
 
-struct rv64gc: public arch_if {
+struct rv64gc: public delegate_arch_if {
 
     using reg_t = uint64_t;
 

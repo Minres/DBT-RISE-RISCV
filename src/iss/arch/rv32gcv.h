@@ -34,14 +34,14 @@
 #define _RV32GCV_H_
 // clang-format off
 #include <array>
+#include <iss/arch/delegate_arch_if.h>
 #include <iss/arch/traits.h>
-#include <iss/arch_if.h>
 #include <iss/vm_if.h>
 
 namespace iss {
 namespace arch {
 
-struct rv32gcv: public arch_if {
+struct rv32gcv: public delegate_arch_if {
 
     using reg_t = uint32_t;
 
