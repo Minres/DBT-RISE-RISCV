@@ -36,7 +36,7 @@
 #include <iss/debugger/server.h>
 #include <iss/iss.h>
 #include <iss/asmjit/vm_base.h>
-#include <asmjit/asmjit.h>
+#include <asmjit/x86.h>
 #include <util/logging.h>
 #include <iss/instruction_decoder.h>
 
@@ -531,10 +531,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -578,10 +578,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -625,10 +625,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -684,10 +684,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -710,10 +710,10 @@ private:
             auto new_pc = gen_ext(cc, 
                 (gen_operation(cc, band, (gen_operation(cc, add, load_reg_from_mem_Gp(jh, traits::X0 + rs1), (int16_t)sext<12>(imm))), addr_mask)), 32, true);
             {
-            auto label_merge = cc.newLabel();
+            auto label_merge = cc.new_label();
             auto cond =  gen_operation(cc, urem, new_pc, static_cast<uint32_t>(traits::INSTR_ALIGNMENT));
             cmp(cc, cond, 0);
-            auto label_else = cc.newLabel();
+            auto label_else = cc.new_label();
             cc.je(label_else);
             {
                 gen_set_tval(jh, new_pc);
@@ -755,10 +755,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -778,7 +778,7 @@ private:
         }
         else {
             {
-            auto label_merge = cc.newLabel();
+            auto label_merge = cc.new_label();
             auto cond =  gen_operation(cc, eq, load_reg_from_mem_Gp(jh, traits::X0 + rs1), load_reg_from_mem_Gp(jh, traits::X0 + rs2));
             cmp(cc, cond, 0);
             cc.je(label_merge);
@@ -819,10 +819,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -842,7 +842,7 @@ private:
         }
         else {
             {
-            auto label_merge = cc.newLabel();
+            auto label_merge = cc.new_label();
             auto cond =  gen_operation(cc, ne, load_reg_from_mem_Gp(jh, traits::X0 + rs1), load_reg_from_mem_Gp(jh, traits::X0 + rs2));
             cmp(cc, cond, 0);
             cc.je(label_merge);
@@ -883,10 +883,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -906,7 +906,7 @@ private:
         }
         else {
             {
-            auto label_merge = cc.newLabel();
+            auto label_merge = cc.new_label();
             auto cond =  gen_operation(cc, lt, gen_ext(cc, 
                 load_reg_from_mem_Gp(jh, traits::X0 + rs1), 32, false), gen_ext(cc, 
                 load_reg_from_mem_Gp(jh, traits::X0 + rs2), 32, false));
@@ -949,10 +949,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -972,7 +972,7 @@ private:
         }
         else {
             {
-            auto label_merge = cc.newLabel();
+            auto label_merge = cc.new_label();
             auto cond =  gen_operation(cc, gte, gen_ext(cc, 
                 load_reg_from_mem_Gp(jh, traits::X0 + rs1), 32, false), gen_ext(cc, 
                 load_reg_from_mem_Gp(jh, traits::X0 + rs2), 32, false));
@@ -1015,10 +1015,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -1038,7 +1038,7 @@ private:
         }
         else {
             {
-            auto label_merge = cc.newLabel();
+            auto label_merge = cc.new_label();
             auto cond =  gen_operation(cc, ltu, load_reg_from_mem_Gp(jh, traits::X0 + rs1), load_reg_from_mem_Gp(jh, traits::X0 + rs2));
             cmp(cc, cond, 0);
             cc.je(label_merge);
@@ -1079,10 +1079,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -1102,7 +1102,7 @@ private:
         }
         else {
             {
-            auto label_merge = cc.newLabel();
+            auto label_merge = cc.new_label();
             auto cond =  gen_operation(cc, gteu, load_reg_from_mem_Gp(jh, traits::X0 + rs1), load_reg_from_mem_Gp(jh, traits::X0 + rs2));
             cmp(cc, cond, 0);
             cc.je(label_merge);
@@ -1143,10 +1143,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -1196,10 +1196,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -1249,10 +1249,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -1302,10 +1302,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -1354,10 +1354,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -1406,10 +1406,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -1454,10 +1454,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -1502,10 +1502,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -1550,10 +1550,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -1599,10 +1599,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -1621,8 +1621,8 @@ private:
         }
         else {
             if(rd!=0){
-                auto label_then1 = cc.newLabel();
-                auto label_merge1 = cc.newLabel();
+                auto label_then1 = cc.new_label();
+                auto label_merge1 = cc.new_label();
                 auto tmp_reg1 = get_reg_Gp(cc, 8, false);
                 cmp(cc, gen_ext(cc, load_reg_from_mem_Gp(jh, traits::X0 + rs1), 32, true), (int16_t)sext<12>(imm));
                 cc.jl(label_then1);
@@ -1659,10 +1659,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -1681,8 +1681,8 @@ private:
         }
         else {
             if(rd!=0){
-                auto label_then2 = cc.newLabel();
-                auto label_merge2 = cc.newLabel();
+                auto label_then2 = cc.new_label();
+                auto label_merge2 = cc.new_label();
                 auto tmp_reg2 = get_reg_Gp(cc, 8, false);
                 cmp(cc, load_reg_from_mem_Gp(jh, traits::X0 + rs1), (uint32_t)((int16_t)sext<12>(imm)));
                 cc.jb(label_then2);
@@ -1719,10 +1719,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -1767,10 +1767,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -1815,10 +1815,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -1863,10 +1863,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -1911,10 +1911,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -1959,10 +1959,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -2007,10 +2007,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -2056,10 +2056,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -2105,10 +2105,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -2153,10 +2153,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -2175,8 +2175,8 @@ private:
         }
         else {
             if(rd!=0){
-                auto label_then3 = cc.newLabel();
-                auto label_merge3 = cc.newLabel();
+                auto label_then3 = cc.new_label();
+                auto label_merge3 = cc.new_label();
                 auto tmp_reg3 = get_reg_Gp(cc, 8, false);
                 cmp(cc, gen_ext(cc, load_reg_from_mem_Gp(jh, traits::X0 + rs1), 32, true), gen_ext(cc, load_reg_from_mem_Gp(jh, traits::X0 + rs2), 32, true));
                 cc.jl(label_then3);
@@ -2213,10 +2213,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -2235,8 +2235,8 @@ private:
         }
         else {
             if(rd!=0){
-                auto label_then4 = cc.newLabel();
-                auto label_merge4 = cc.newLabel();
+                auto label_then4 = cc.new_label();
+                auto label_merge4 = cc.new_label();
                 auto tmp_reg4 = get_reg_Gp(cc, 8, false);
                 cmp(cc, load_reg_from_mem_Gp(jh, traits::X0 + rs1), load_reg_from_mem_Gp(jh, traits::X0 + rs2));
                 cc.jb(label_then4);
@@ -2273,10 +2273,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -2321,10 +2321,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -2369,10 +2369,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -2418,10 +2418,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -2466,10 +2466,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -2516,10 +2516,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -2552,10 +2552,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -2589,10 +2589,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -2626,10 +2626,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -2663,10 +2663,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -2681,7 +2681,7 @@ private:
         gen_instr_prologue(jh);
         /*generate behavior*/
         InvokeNode* call_wait_5;
-        cc.invoke(&call_wait_5, &wait, FuncSignature::build<void, uint32_t>());
+        cc.invoke(::asmjit::Out(call_wait_5), ::asmjit::imm(wait), FuncSignature::build<void, uint32_t>());
         setArg(call_wait_5, 0, 1);
         auto returnValue = CONT;
         
@@ -2705,10 +2705,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -2759,10 +2759,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -2812,10 +2812,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -2865,10 +2865,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -2915,10 +2915,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -2967,10 +2967,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -3019,10 +3019,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -3059,10 +3059,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -3109,10 +3109,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -3159,10 +3159,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -3209,10 +3209,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -3259,10 +3259,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -3284,18 +3284,18 @@ private:
             auto divisor = gen_ext(cc, load_reg_from_mem_Gp(jh, traits::X0 + rs2), 32, true);
             if(rd!=0){
                 {
-                auto label_merge = cc.newLabel();
+                auto label_merge = cc.new_label();
                 auto cond =  gen_operation(cc, ne, divisor, 0);
                 cmp(cc, cond, 0);
-                auto label_else = cc.newLabel();
+                auto label_else = cc.new_label();
                 cc.je(label_else);
                 {
                     auto MMIN = ((uint32_t)1)<<(static_cast<uint32_t>(traits::XLEN)-1);
                     {
-                    auto label_merge = cc.newLabel();
+                    auto label_merge = cc.new_label();
                     auto cond =  gen_operation(cc, land, gen_operation(cc, eq, load_reg_from_mem_Gp(jh, traits::X0 + rs1), MMIN), gen_operation(cc, eq, divisor, - 1));
                     cmp(cc, cond, 0);
-                    auto label_else = cc.newLabel();
+                    auto label_else = cc.new_label();
                     cc.je(label_else);
                     {
                         mov(cc, get_ptr_for(jh, traits::X0+ rd),
@@ -3343,10 +3343,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -3365,10 +3365,10 @@ private:
         }
         else {
             {
-            auto label_merge = cc.newLabel();
+            auto label_merge = cc.new_label();
             auto cond =  gen_operation(cc, ne, load_reg_from_mem_Gp(jh, traits::X0 + rs2), 0);
             cmp(cc, cond, 0);
-            auto label_else = cc.newLabel();
+            auto label_else = cc.new_label();
             cc.je(label_else);
             {
                 if(rd!=0){
@@ -3409,10 +3409,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -3431,19 +3431,19 @@ private:
         }
         else {
             {
-            auto label_merge = cc.newLabel();
+            auto label_merge = cc.new_label();
             auto cond =  gen_operation(cc, ne, load_reg_from_mem_Gp(jh, traits::X0 + rs2), 0);
             cmp(cc, cond, 0);
-            auto label_else = cc.newLabel();
+            auto label_else = cc.new_label();
             cc.je(label_else);
             {
                 auto MMIN = (uint32_t)1<<(static_cast<uint32_t>(traits::XLEN)-1);
                 {
-                auto label_merge = cc.newLabel();
+                auto label_merge = cc.new_label();
                 auto cond =  gen_operation(cc, land, gen_operation(cc, eq, load_reg_from_mem_Gp(jh, traits::X0 + rs1), MMIN), gen_operation(cc, eq, gen_ext(cc, 
                     load_reg_from_mem_Gp(jh, traits::X0 + rs2), 32, false), - 1));
                 cmp(cc, cond, 0);
-                auto label_else = cc.newLabel();
+                auto label_else = cc.new_label();
                 cc.je(label_else);
                 {
                     if(rd!=0){
@@ -3496,10 +3496,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -3518,10 +3518,10 @@ private:
         }
         else {
             {
-            auto label_merge = cc.newLabel();
+            auto label_merge = cc.new_label();
             auto cond =  gen_operation(cc, ne, load_reg_from_mem_Gp(jh, traits::X0 + rs2), 0);
             cmp(cc, cond, 0);
-            auto label_else = cc.newLabel();
+            auto label_else = cc.new_label();
             cc.je(label_else);
             {
                 if(rd!=0){
@@ -3563,10 +3563,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -3617,10 +3617,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -3641,7 +3641,7 @@ private:
             auto offs = load_reg_from_mem_Gp(jh, traits::X0 + rs1);
             auto res1 = gen_read_mem(jh, traits::RES, offs, 1);
             {
-            auto label_merge = cc.newLabel();
+            auto label_merge = cc.new_label();
             auto cond =  gen_operation(cc, ne, res1, 0);
             cmp(cc, cond, 0);
             cc.je(label_merge);
@@ -3652,8 +3652,8 @@ private:
             cc.bind(label_merge);
             }
             if(rd!=0){
-                auto label_then6 = cc.newLabel();
-                auto label_merge6 = cc.newLabel();
+                auto label_then6 = cc.new_label();
+                auto label_merge6 = cc.new_label();
                 auto tmp_reg6 = get_reg_Gp(cc, 8, false);
                 cmp(cc, res1, 0);
                 cc.jne(label_then6);
@@ -3692,10 +3692,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -3748,10 +3748,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -3806,10 +3806,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -3862,10 +3862,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -3918,10 +3918,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -3974,10 +3974,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -3998,8 +3998,8 @@ private:
             auto offs = load_reg_from_mem_Gp(jh, traits::X0 + rs1);
             auto res1 = gen_ext(cc, 
                 gen_read_mem(jh, traits::MEM, offs, 4), 32, false);
-            auto label_then7 = cc.newLabel();
-            auto label_merge7 = cc.newLabel();
+            auto label_then7 = cc.new_label();
+            auto label_merge7 = cc.new_label();
             auto tmp_reg7 = get_reg_Gp(cc, 32, false);
             cmp(cc, res1, gen_ext(cc, 
                 load_reg_from_mem_Gp(jh, traits::X0 + rs2), 32, false));
@@ -4043,10 +4043,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -4067,8 +4067,8 @@ private:
             auto offs = load_reg_from_mem_Gp(jh, traits::X0 + rs1);
             auto res1 = gen_ext(cc, 
                 gen_read_mem(jh, traits::MEM, offs, 4), 32, false);
-            auto label_then8 = cc.newLabel();
-            auto label_merge8 = cc.newLabel();
+            auto label_then8 = cc.new_label();
+            auto label_merge8 = cc.new_label();
             auto tmp_reg8 = get_reg_Gp(cc, 32, false);
             cmp(cc, res1, gen_ext(cc, 
                 load_reg_from_mem_Gp(jh, traits::X0 + rs2), 32, false));
@@ -4112,10 +4112,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -4135,8 +4135,8 @@ private:
         else {
             auto offs = load_reg_from_mem_Gp(jh, traits::X0 + rs1);
             auto res1 = gen_read_mem(jh, traits::MEM, offs, 4);
-            auto label_then9 = cc.newLabel();
-            auto label_merge9 = cc.newLabel();
+            auto label_then9 = cc.new_label();
+            auto label_merge9 = cc.new_label();
             auto tmp_reg9 = get_reg_Gp(cc, 32, false);
             cmp(cc, res1, gen_ext(cc, 
                 load_reg_from_mem_Gp(jh, traits::X0 + rs2), 32, false));
@@ -4180,10 +4180,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -4203,8 +4203,8 @@ private:
         else {
             auto offs = load_reg_from_mem_Gp(jh, traits::X0 + rs1);
             auto res1 = gen_read_mem(jh, traits::MEM, offs, 4);
-            auto label_then10 = cc.newLabel();
-            auto label_merge10 = cc.newLabel();
+            auto label_then10 = cc.new_label();
+            auto label_merge10 = cc.new_label();
             auto tmp_reg10 = get_reg_Gp(cc, 32, false);
             cmp(cc, res1, gen_ext(cc, 
                 load_reg_from_mem_Gp(jh, traits::X0 + rs2), 32, false));
@@ -4245,10 +4245,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -4292,10 +4292,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -4337,10 +4337,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -4379,10 +4379,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -4425,10 +4425,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -4462,10 +4462,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -4506,10 +4506,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -4553,10 +4553,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -4597,10 +4597,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -4641,10 +4641,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -4680,10 +4680,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -4722,10 +4722,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -4774,10 +4774,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -4815,10 +4815,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -4856,10 +4856,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -4896,10 +4896,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -4936,10 +4936,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -4975,10 +4975,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -5017,10 +5017,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -5036,7 +5036,7 @@ private:
         /*generate behavior*/
         mov(cc, get_ptr_for(jh, traits::LAST_BRANCH), static_cast<int>(NO_JUMP));
         {
-        auto label_merge = cc.newLabel();
+        auto label_merge = cc.new_label();
         auto cond =  gen_operation(cc, eq, load_reg_from_mem_Gp(jh, traits::X0 + rs1+8), 0);
         cmp(cc, cond, 0);
         cc.je(label_merge);
@@ -5068,10 +5068,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -5087,7 +5087,7 @@ private:
         /*generate behavior*/
         mov(cc, get_ptr_for(jh, traits::LAST_BRANCH), static_cast<int>(NO_JUMP));
         {
-        auto label_merge = cc.newLabel();
+        auto label_merge = cc.new_label();
         auto cond =  gen_operation(cc, ne, load_reg_from_mem_Gp(jh, traits::X0 + rs1+8), 0);
         cmp(cc, cond, 0);
         cc.je(label_merge);
@@ -5119,10 +5119,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -5166,10 +5166,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -5215,10 +5215,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -5261,10 +5261,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -5306,10 +5306,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -5345,10 +5345,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -5392,10 +5392,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -5440,10 +5440,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -5479,10 +5479,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -5523,10 +5523,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -5563,10 +5563,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -5589,7 +5589,7 @@ private:
             InvokeNode* call_NaNBox32_11;
             auto NaNBox32_11_arg0 = gen_read_mem(jh, traits::MEM, offs, 4);
             x86::Gp ret_val_NaNBox32_11 = get_reg_Gp(cc, 64, false);
-            cc.invoke(&call_NaNBox32_11, (uintptr_t)&vm_impl::_NaNBox32, FuncSignature::build<uint64_t, uintptr_t, uint32_t>());
+            cc.invoke(::asmjit::Out(call_NaNBox32_11), (uintptr_t)&vm_impl::_NaNBox32, FuncSignature::build<uint64_t, uintptr_t, uint32_t>());
             mov(cc, get_ptr_for(jh, traits::F0+ rd),
                   ret_val_NaNBox32_11);
             setArg(call_NaNBox32_11, 0, reinterpret_cast<uintptr_t>(this));
@@ -5618,10 +5618,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -5667,10 +5667,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -5687,24 +5687,24 @@ private:
         InvokeNode* call_unbox_s_14;
         auto unbox_s_14_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs1);
         x86::Gp ret_val_unbox_s_14 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_unbox_s_14, &unbox_s, FuncSignature::build<uint32_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_s_14), ::asmjit::imm(unbox_s), FuncSignature::build<uint32_t, uint32_t, uint64_t>());
         InvokeNode* call_unbox_s_15;
         auto unbox_s_15_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs2);
         x86::Gp ret_val_unbox_s_15 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_unbox_s_15, &unbox_s, FuncSignature::build<uint32_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_s_15), ::asmjit::imm(unbox_s), FuncSignature::build<uint32_t, uint32_t, uint64_t>());
         InvokeNode* call_get_rm_16;
         x86::Gp ret_val_get_rm_16 = get_reg_Gp(cc, 8, false);
-        cc.invoke(&call_get_rm_16, (uintptr_t)&vm_impl::_get_rm, FuncSignature::build<uint8_t, uintptr_t, uint8_t>());
+        cc.invoke(::asmjit::Out(call_get_rm_16), (uintptr_t)&vm_impl::_get_rm, FuncSignature::build<uint8_t, uintptr_t, uint8_t>());
         InvokeNode* call_fadd_s_13;
         auto fadd_s_13_arg0 = ret_val_unbox_s_14;
         auto fadd_s_13_arg1 = ret_val_unbox_s_15;
         auto fadd_s_13_arg2 = ret_val_get_rm_16;
         x86::Gp ret_val_fadd_s_13 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_fadd_s_13, &fadd_s, FuncSignature::build<uint32_t, uint32_t, uint32_t, uint8_t>());
+        cc.invoke(::asmjit::Out(call_fadd_s_13), ::asmjit::imm(fadd_s), FuncSignature::build<uint32_t, uint32_t, uint32_t, uint8_t>());
         InvokeNode* call_NaNBox32_12;
         auto NaNBox32_12_arg0 = ret_val_fadd_s_13;
         x86::Gp ret_val_NaNBox32_12 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_NaNBox32_12, (uintptr_t)&vm_impl::_NaNBox32, FuncSignature::build<uint64_t, uintptr_t, uint32_t>());
+        cc.invoke(::asmjit::Out(call_NaNBox32_12), (uintptr_t)&vm_impl::_NaNBox32, FuncSignature::build<uint64_t, uintptr_t, uint32_t>());
         mov(cc, get_ptr_for(jh, traits::F0+ rd),
               ret_val_NaNBox32_12);
         setArg(call_unbox_s_14, 0, static_cast<uint32_t>(traits::FLEN));
@@ -5725,7 +5725,7 @@ private:
         setRet(call_NaNBox32_12, 0, ret_val_NaNBox32_12);
         InvokeNode* call_fget_flags_17;
         x86::Gp ret_val_fget_flags_17 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_fget_flags_17, &fget_flags, FuncSignature::build<uint32_t>());
+        cc.invoke(::asmjit::Out(call_fget_flags_17), ::asmjit::imm(fget_flags), FuncSignature::build<uint32_t>());
         auto flags = ret_val_fget_flags_17;
         setRet(call_fget_flags_17, 0, ret_val_fget_flags_17);
         mov(cc, load_reg_from_mem(jh, traits::FCSR), gen_operation(cc, bor, (gen_operation(cc, band, load_reg_from_mem(jh, traits::FCSR), ~ static_cast<uint32_t>(traits::FFLAG_MASK))), (gen_operation(cc, band, flags, static_cast<uint32_t>(traits::FFLAG_MASK)))));
@@ -5752,10 +5752,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -5772,24 +5772,24 @@ private:
         InvokeNode* call_unbox_s_20;
         auto unbox_s_20_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs1);
         x86::Gp ret_val_unbox_s_20 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_unbox_s_20, &unbox_s, FuncSignature::build<uint32_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_s_20), ::asmjit::imm(unbox_s), FuncSignature::build<uint32_t, uint32_t, uint64_t>());
         InvokeNode* call_unbox_s_21;
         auto unbox_s_21_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs2);
         x86::Gp ret_val_unbox_s_21 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_unbox_s_21, &unbox_s, FuncSignature::build<uint32_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_s_21), ::asmjit::imm(unbox_s), FuncSignature::build<uint32_t, uint32_t, uint64_t>());
         InvokeNode* call_get_rm_22;
         x86::Gp ret_val_get_rm_22 = get_reg_Gp(cc, 8, false);
-        cc.invoke(&call_get_rm_22, (uintptr_t)&vm_impl::_get_rm, FuncSignature::build<uint8_t, uintptr_t, uint8_t>());
+        cc.invoke(::asmjit::Out(call_get_rm_22), (uintptr_t)&vm_impl::_get_rm, FuncSignature::build<uint8_t, uintptr_t, uint8_t>());
         InvokeNode* call_fsub_s_19;
         auto fsub_s_19_arg0 = ret_val_unbox_s_20;
         auto fsub_s_19_arg1 = ret_val_unbox_s_21;
         auto fsub_s_19_arg2 = ret_val_get_rm_22;
         x86::Gp ret_val_fsub_s_19 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_fsub_s_19, &fsub_s, FuncSignature::build<uint32_t, uint32_t, uint32_t, uint8_t>());
+        cc.invoke(::asmjit::Out(call_fsub_s_19), ::asmjit::imm(fsub_s), FuncSignature::build<uint32_t, uint32_t, uint32_t, uint8_t>());
         InvokeNode* call_NaNBox32_18;
         auto NaNBox32_18_arg0 = ret_val_fsub_s_19;
         x86::Gp ret_val_NaNBox32_18 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_NaNBox32_18, (uintptr_t)&vm_impl::_NaNBox32, FuncSignature::build<uint64_t, uintptr_t, uint32_t>());
+        cc.invoke(::asmjit::Out(call_NaNBox32_18), (uintptr_t)&vm_impl::_NaNBox32, FuncSignature::build<uint64_t, uintptr_t, uint32_t>());
         mov(cc, get_ptr_for(jh, traits::F0+ rd),
               ret_val_NaNBox32_18);
         setArg(call_unbox_s_20, 0, static_cast<uint32_t>(traits::FLEN));
@@ -5810,7 +5810,7 @@ private:
         setRet(call_NaNBox32_18, 0, ret_val_NaNBox32_18);
         InvokeNode* call_fget_flags_23;
         x86::Gp ret_val_fget_flags_23 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_fget_flags_23, &fget_flags, FuncSignature::build<uint32_t>());
+        cc.invoke(::asmjit::Out(call_fget_flags_23), ::asmjit::imm(fget_flags), FuncSignature::build<uint32_t>());
         auto flags = ret_val_fget_flags_23;
         setRet(call_fget_flags_23, 0, ret_val_fget_flags_23);
         mov(cc, load_reg_from_mem(jh, traits::FCSR), gen_operation(cc, bor, (gen_operation(cc, band, load_reg_from_mem(jh, traits::FCSR), ~ static_cast<uint32_t>(traits::FFLAG_MASK))), (gen_operation(cc, band, flags, static_cast<uint32_t>(traits::FFLAG_MASK)))));
@@ -5837,10 +5837,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -5857,24 +5857,24 @@ private:
         InvokeNode* call_unbox_s_26;
         auto unbox_s_26_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs1);
         x86::Gp ret_val_unbox_s_26 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_unbox_s_26, &unbox_s, FuncSignature::build<uint32_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_s_26), ::asmjit::imm(unbox_s), FuncSignature::build<uint32_t, uint32_t, uint64_t>());
         InvokeNode* call_unbox_s_27;
         auto unbox_s_27_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs2);
         x86::Gp ret_val_unbox_s_27 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_unbox_s_27, &unbox_s, FuncSignature::build<uint32_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_s_27), ::asmjit::imm(unbox_s), FuncSignature::build<uint32_t, uint32_t, uint64_t>());
         InvokeNode* call_get_rm_28;
         x86::Gp ret_val_get_rm_28 = get_reg_Gp(cc, 8, false);
-        cc.invoke(&call_get_rm_28, (uintptr_t)&vm_impl::_get_rm, FuncSignature::build<uint8_t, uintptr_t, uint8_t>());
+        cc.invoke(::asmjit::Out(call_get_rm_28), (uintptr_t)&vm_impl::_get_rm, FuncSignature::build<uint8_t, uintptr_t, uint8_t>());
         InvokeNode* call_fmul_s_25;
         auto fmul_s_25_arg0 = ret_val_unbox_s_26;
         auto fmul_s_25_arg1 = ret_val_unbox_s_27;
         auto fmul_s_25_arg2 = ret_val_get_rm_28;
         x86::Gp ret_val_fmul_s_25 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_fmul_s_25, &fmul_s, FuncSignature::build<uint32_t, uint32_t, uint32_t, uint8_t>());
+        cc.invoke(::asmjit::Out(call_fmul_s_25), ::asmjit::imm(fmul_s), FuncSignature::build<uint32_t, uint32_t, uint32_t, uint8_t>());
         InvokeNode* call_NaNBox32_24;
         auto NaNBox32_24_arg0 = ret_val_fmul_s_25;
         x86::Gp ret_val_NaNBox32_24 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_NaNBox32_24, (uintptr_t)&vm_impl::_NaNBox32, FuncSignature::build<uint64_t, uintptr_t, uint32_t>());
+        cc.invoke(::asmjit::Out(call_NaNBox32_24), (uintptr_t)&vm_impl::_NaNBox32, FuncSignature::build<uint64_t, uintptr_t, uint32_t>());
         mov(cc, get_ptr_for(jh, traits::F0+ rd),
               ret_val_NaNBox32_24);
         setArg(call_unbox_s_26, 0, static_cast<uint32_t>(traits::FLEN));
@@ -5895,7 +5895,7 @@ private:
         setRet(call_NaNBox32_24, 0, ret_val_NaNBox32_24);
         InvokeNode* call_fget_flags_29;
         x86::Gp ret_val_fget_flags_29 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_fget_flags_29, &fget_flags, FuncSignature::build<uint32_t>());
+        cc.invoke(::asmjit::Out(call_fget_flags_29), ::asmjit::imm(fget_flags), FuncSignature::build<uint32_t>());
         auto flags = ret_val_fget_flags_29;
         setRet(call_fget_flags_29, 0, ret_val_fget_flags_29);
         mov(cc, load_reg_from_mem(jh, traits::FCSR), gen_operation(cc, bor, (gen_operation(cc, band, load_reg_from_mem(jh, traits::FCSR), ~ static_cast<uint32_t>(traits::FFLAG_MASK))), (gen_operation(cc, band, flags, static_cast<uint32_t>(traits::FFLAG_MASK)))));
@@ -5922,10 +5922,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -5942,24 +5942,24 @@ private:
         InvokeNode* call_unbox_s_32;
         auto unbox_s_32_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs1);
         x86::Gp ret_val_unbox_s_32 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_unbox_s_32, &unbox_s, FuncSignature::build<uint32_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_s_32), ::asmjit::imm(unbox_s), FuncSignature::build<uint32_t, uint32_t, uint64_t>());
         InvokeNode* call_unbox_s_33;
         auto unbox_s_33_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs2);
         x86::Gp ret_val_unbox_s_33 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_unbox_s_33, &unbox_s, FuncSignature::build<uint32_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_s_33), ::asmjit::imm(unbox_s), FuncSignature::build<uint32_t, uint32_t, uint64_t>());
         InvokeNode* call_get_rm_34;
         x86::Gp ret_val_get_rm_34 = get_reg_Gp(cc, 8, false);
-        cc.invoke(&call_get_rm_34, (uintptr_t)&vm_impl::_get_rm, FuncSignature::build<uint8_t, uintptr_t, uint8_t>());
+        cc.invoke(::asmjit::Out(call_get_rm_34), (uintptr_t)&vm_impl::_get_rm, FuncSignature::build<uint8_t, uintptr_t, uint8_t>());
         InvokeNode* call_fdiv_s_31;
         auto fdiv_s_31_arg0 = ret_val_unbox_s_32;
         auto fdiv_s_31_arg1 = ret_val_unbox_s_33;
         auto fdiv_s_31_arg2 = ret_val_get_rm_34;
         x86::Gp ret_val_fdiv_s_31 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_fdiv_s_31, &fdiv_s, FuncSignature::build<uint32_t, uint32_t, uint32_t, uint8_t>());
+        cc.invoke(::asmjit::Out(call_fdiv_s_31), ::asmjit::imm(fdiv_s), FuncSignature::build<uint32_t, uint32_t, uint32_t, uint8_t>());
         InvokeNode* call_NaNBox32_30;
         auto NaNBox32_30_arg0 = ret_val_fdiv_s_31;
         x86::Gp ret_val_NaNBox32_30 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_NaNBox32_30, (uintptr_t)&vm_impl::_NaNBox32, FuncSignature::build<uint64_t, uintptr_t, uint32_t>());
+        cc.invoke(::asmjit::Out(call_NaNBox32_30), (uintptr_t)&vm_impl::_NaNBox32, FuncSignature::build<uint64_t, uintptr_t, uint32_t>());
         mov(cc, get_ptr_for(jh, traits::F0+ rd),
               ret_val_NaNBox32_30);
         setArg(call_unbox_s_32, 0, static_cast<uint32_t>(traits::FLEN));
@@ -5980,7 +5980,7 @@ private:
         setRet(call_NaNBox32_30, 0, ret_val_NaNBox32_30);
         InvokeNode* call_fget_flags_35;
         x86::Gp ret_val_fget_flags_35 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_fget_flags_35, &fget_flags, FuncSignature::build<uint32_t>());
+        cc.invoke(::asmjit::Out(call_fget_flags_35), ::asmjit::imm(fget_flags), FuncSignature::build<uint32_t>());
         auto flags = ret_val_fget_flags_35;
         setRet(call_fget_flags_35, 0, ret_val_fget_flags_35);
         mov(cc, load_reg_from_mem(jh, traits::FCSR), gen_operation(cc, bor, (gen_operation(cc, band, load_reg_from_mem(jh, traits::FCSR), ~ static_cast<uint32_t>(traits::FFLAG_MASK))), (gen_operation(cc, band, flags, static_cast<uint32_t>(traits::FFLAG_MASK)))));
@@ -6006,10 +6006,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -6026,20 +6026,20 @@ private:
         InvokeNode* call_unbox_s_38;
         auto unbox_s_38_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs1);
         x86::Gp ret_val_unbox_s_38 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_unbox_s_38, &unbox_s, FuncSignature::build<uint32_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_s_38), ::asmjit::imm(unbox_s), FuncSignature::build<uint32_t, uint32_t, uint64_t>());
         InvokeNode* call_unbox_s_39;
         auto unbox_s_39_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs2);
         x86::Gp ret_val_unbox_s_39 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_unbox_s_39, &unbox_s, FuncSignature::build<uint32_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_s_39), ::asmjit::imm(unbox_s), FuncSignature::build<uint32_t, uint32_t, uint64_t>());
         InvokeNode* call_fsel_s_37;
         auto fsel_s_37_arg0 = ret_val_unbox_s_38;
         auto fsel_s_37_arg1 = ret_val_unbox_s_39;
         x86::Gp ret_val_fsel_s_37 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_fsel_s_37, &fsel_s, FuncSignature::build<uint32_t, uint32_t, uint32_t, uint32_t>());
+        cc.invoke(::asmjit::Out(call_fsel_s_37), ::asmjit::imm(fsel_s), FuncSignature::build<uint32_t, uint32_t, uint32_t, uint32_t>());
         InvokeNode* call_NaNBox32_36;
         auto NaNBox32_36_arg0 = ret_val_fsel_s_37;
         x86::Gp ret_val_NaNBox32_36 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_NaNBox32_36, (uintptr_t)&vm_impl::_NaNBox32, FuncSignature::build<uint64_t, uintptr_t, uint32_t>());
+        cc.invoke(::asmjit::Out(call_NaNBox32_36), (uintptr_t)&vm_impl::_NaNBox32, FuncSignature::build<uint64_t, uintptr_t, uint32_t>());
         mov(cc, get_ptr_for(jh, traits::F0+ rd),
               ret_val_NaNBox32_36);
         setArg(call_unbox_s_38, 0, static_cast<uint32_t>(traits::FLEN));
@@ -6057,7 +6057,7 @@ private:
         setRet(call_NaNBox32_36, 0, ret_val_NaNBox32_36);
         InvokeNode* call_fget_flags_40;
         x86::Gp ret_val_fget_flags_40 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_fget_flags_40, &fget_flags, FuncSignature::build<uint32_t>());
+        cc.invoke(::asmjit::Out(call_fget_flags_40), ::asmjit::imm(fget_flags), FuncSignature::build<uint32_t>());
         auto flags = ret_val_fget_flags_40;
         setRet(call_fget_flags_40, 0, ret_val_fget_flags_40);
         mov(cc, load_reg_from_mem(jh, traits::FCSR), gen_operation(cc, bor, (gen_operation(cc, band, load_reg_from_mem(jh, traits::FCSR), ~ static_cast<uint32_t>(traits::FFLAG_MASK))), (gen_operation(cc, band, flags, static_cast<uint32_t>(traits::FFLAG_MASK)))));
@@ -6083,10 +6083,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -6103,20 +6103,20 @@ private:
         InvokeNode* call_unbox_s_43;
         auto unbox_s_43_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs1);
         x86::Gp ret_val_unbox_s_43 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_unbox_s_43, &unbox_s, FuncSignature::build<uint32_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_s_43), ::asmjit::imm(unbox_s), FuncSignature::build<uint32_t, uint32_t, uint64_t>());
         InvokeNode* call_unbox_s_44;
         auto unbox_s_44_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs2);
         x86::Gp ret_val_unbox_s_44 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_unbox_s_44, &unbox_s, FuncSignature::build<uint32_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_s_44), ::asmjit::imm(unbox_s), FuncSignature::build<uint32_t, uint32_t, uint64_t>());
         InvokeNode* call_fsel_s_42;
         auto fsel_s_42_arg0 = ret_val_unbox_s_43;
         auto fsel_s_42_arg1 = ret_val_unbox_s_44;
         x86::Gp ret_val_fsel_s_42 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_fsel_s_42, &fsel_s, FuncSignature::build<uint32_t, uint32_t, uint32_t, uint32_t>());
+        cc.invoke(::asmjit::Out(call_fsel_s_42), ::asmjit::imm(fsel_s), FuncSignature::build<uint32_t, uint32_t, uint32_t, uint32_t>());
         InvokeNode* call_NaNBox32_41;
         auto NaNBox32_41_arg0 = ret_val_fsel_s_42;
         x86::Gp ret_val_NaNBox32_41 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_NaNBox32_41, (uintptr_t)&vm_impl::_NaNBox32, FuncSignature::build<uint64_t, uintptr_t, uint32_t>());
+        cc.invoke(::asmjit::Out(call_NaNBox32_41), (uintptr_t)&vm_impl::_NaNBox32, FuncSignature::build<uint64_t, uintptr_t, uint32_t>());
         mov(cc, get_ptr_for(jh, traits::F0+ rd),
               ret_val_NaNBox32_41);
         setArg(call_unbox_s_43, 0, static_cast<uint32_t>(traits::FLEN));
@@ -6134,7 +6134,7 @@ private:
         setRet(call_NaNBox32_41, 0, ret_val_NaNBox32_41);
         InvokeNode* call_fget_flags_45;
         x86::Gp ret_val_fget_flags_45 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_fget_flags_45, &fget_flags, FuncSignature::build<uint32_t>());
+        cc.invoke(::asmjit::Out(call_fget_flags_45), ::asmjit::imm(fget_flags), FuncSignature::build<uint32_t>());
         auto flags = ret_val_fget_flags_45;
         setRet(call_fget_flags_45, 0, ret_val_fget_flags_45);
         mov(cc, load_reg_from_mem(jh, traits::FCSR), gen_operation(cc, bor, (gen_operation(cc, band, load_reg_from_mem(jh, traits::FCSR), ~ static_cast<uint32_t>(traits::FFLAG_MASK))), (gen_operation(cc, band, flags, static_cast<uint32_t>(traits::FFLAG_MASK)))));
@@ -6160,10 +6160,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -6180,19 +6180,19 @@ private:
         InvokeNode* call_unbox_s_48;
         auto unbox_s_48_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs1);
         x86::Gp ret_val_unbox_s_48 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_unbox_s_48, &unbox_s, FuncSignature::build<uint32_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_s_48), ::asmjit::imm(unbox_s), FuncSignature::build<uint32_t, uint32_t, uint64_t>());
         InvokeNode* call_get_rm_49;
         x86::Gp ret_val_get_rm_49 = get_reg_Gp(cc, 8, false);
-        cc.invoke(&call_get_rm_49, (uintptr_t)&vm_impl::_get_rm, FuncSignature::build<uint8_t, uintptr_t, uint8_t>());
+        cc.invoke(::asmjit::Out(call_get_rm_49), (uintptr_t)&vm_impl::_get_rm, FuncSignature::build<uint8_t, uintptr_t, uint8_t>());
         InvokeNode* call_fsqrt_s_47;
         auto fsqrt_s_47_arg0 = ret_val_unbox_s_48;
         auto fsqrt_s_47_arg1 = ret_val_get_rm_49;
         x86::Gp ret_val_fsqrt_s_47 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_fsqrt_s_47, &fsqrt_s, FuncSignature::build<uint32_t, uint32_t, uint8_t>());
+        cc.invoke(::asmjit::Out(call_fsqrt_s_47), ::asmjit::imm(fsqrt_s), FuncSignature::build<uint32_t, uint32_t, uint8_t>());
         InvokeNode* call_NaNBox32_46;
         auto NaNBox32_46_arg0 = ret_val_fsqrt_s_47;
         x86::Gp ret_val_NaNBox32_46 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_NaNBox32_46, (uintptr_t)&vm_impl::_NaNBox32, FuncSignature::build<uint64_t, uintptr_t, uint32_t>());
+        cc.invoke(::asmjit::Out(call_NaNBox32_46), (uintptr_t)&vm_impl::_NaNBox32, FuncSignature::build<uint64_t, uintptr_t, uint32_t>());
         mov(cc, get_ptr_for(jh, traits::F0+ rd),
               ret_val_NaNBox32_46);
         setArg(call_unbox_s_48, 0, static_cast<uint32_t>(traits::FLEN));
@@ -6209,7 +6209,7 @@ private:
         setRet(call_NaNBox32_46, 0, ret_val_NaNBox32_46);
         InvokeNode* call_fget_flags_50;
         x86::Gp ret_val_fget_flags_50 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_fget_flags_50, &fget_flags, FuncSignature::build<uint32_t>());
+        cc.invoke(::asmjit::Out(call_fget_flags_50), ::asmjit::imm(fget_flags), FuncSignature::build<uint32_t>());
         auto flags = ret_val_fget_flags_50;
         setRet(call_fget_flags_50, 0, ret_val_fget_flags_50);
         mov(cc, load_reg_from_mem(jh, traits::FCSR), gen_operation(cc, bor, (gen_operation(cc, band, load_reg_from_mem(jh, traits::FCSR), ~ static_cast<uint32_t>(traits::FFLAG_MASK))), (gen_operation(cc, band, flags, static_cast<uint32_t>(traits::FFLAG_MASK)))));
@@ -6237,10 +6237,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -6257,29 +6257,29 @@ private:
         InvokeNode* call_unbox_s_53;
         auto unbox_s_53_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs1);
         x86::Gp ret_val_unbox_s_53 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_unbox_s_53, &unbox_s, FuncSignature::build<uint32_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_s_53), ::asmjit::imm(unbox_s), FuncSignature::build<uint32_t, uint32_t, uint64_t>());
         InvokeNode* call_unbox_s_54;
         auto unbox_s_54_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs2);
         x86::Gp ret_val_unbox_s_54 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_unbox_s_54, &unbox_s, FuncSignature::build<uint32_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_s_54), ::asmjit::imm(unbox_s), FuncSignature::build<uint32_t, uint32_t, uint64_t>());
         InvokeNode* call_unbox_s_55;
         auto unbox_s_55_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs3);
         x86::Gp ret_val_unbox_s_55 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_unbox_s_55, &unbox_s, FuncSignature::build<uint32_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_s_55), ::asmjit::imm(unbox_s), FuncSignature::build<uint32_t, uint32_t, uint64_t>());
         InvokeNode* call_get_rm_56;
         x86::Gp ret_val_get_rm_56 = get_reg_Gp(cc, 8, false);
-        cc.invoke(&call_get_rm_56, (uintptr_t)&vm_impl::_get_rm, FuncSignature::build<uint8_t, uintptr_t, uint8_t>());
+        cc.invoke(::asmjit::Out(call_get_rm_56), (uintptr_t)&vm_impl::_get_rm, FuncSignature::build<uint8_t, uintptr_t, uint8_t>());
         InvokeNode* call_fmadd_s_52;
         auto fmadd_s_52_arg0 = ret_val_unbox_s_53;
         auto fmadd_s_52_arg1 = ret_val_unbox_s_54;
         auto fmadd_s_52_arg2 = ret_val_unbox_s_55;
         auto fmadd_s_52_arg4 = ret_val_get_rm_56;
         x86::Gp ret_val_fmadd_s_52 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_fmadd_s_52, &fmadd_s, FuncSignature::build<uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint8_t>());
+        cc.invoke(::asmjit::Out(call_fmadd_s_52), ::asmjit::imm(fmadd_s), FuncSignature::build<uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint8_t>());
         InvokeNode* call_NaNBox32_51;
         auto NaNBox32_51_arg0 = ret_val_fmadd_s_52;
         x86::Gp ret_val_NaNBox32_51 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_NaNBox32_51, (uintptr_t)&vm_impl::_NaNBox32, FuncSignature::build<uint64_t, uintptr_t, uint32_t>());
+        cc.invoke(::asmjit::Out(call_NaNBox32_51), (uintptr_t)&vm_impl::_NaNBox32, FuncSignature::build<uint64_t, uintptr_t, uint32_t>());
         mov(cc, get_ptr_for(jh, traits::F0+ rd),
               ret_val_NaNBox32_51);
         setArg(call_unbox_s_53, 0, static_cast<uint32_t>(traits::FLEN));
@@ -6305,7 +6305,7 @@ private:
         setRet(call_NaNBox32_51, 0, ret_val_NaNBox32_51);
         InvokeNode* call_fget_flags_57;
         x86::Gp ret_val_fget_flags_57 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_fget_flags_57, &fget_flags, FuncSignature::build<uint32_t>());
+        cc.invoke(::asmjit::Out(call_fget_flags_57), ::asmjit::imm(fget_flags), FuncSignature::build<uint32_t>());
         auto flags = ret_val_fget_flags_57;
         setRet(call_fget_flags_57, 0, ret_val_fget_flags_57);
         mov(cc, load_reg_from_mem(jh, traits::FCSR), gen_operation(cc, bor, (gen_operation(cc, band, load_reg_from_mem(jh, traits::FCSR), ~ static_cast<uint32_t>(traits::FFLAG_MASK))), (gen_operation(cc, band, flags, static_cast<uint32_t>(traits::FFLAG_MASK)))));
@@ -6333,10 +6333,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -6353,29 +6353,29 @@ private:
         InvokeNode* call_unbox_s_60;
         auto unbox_s_60_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs1);
         x86::Gp ret_val_unbox_s_60 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_unbox_s_60, &unbox_s, FuncSignature::build<uint32_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_s_60), ::asmjit::imm(unbox_s), FuncSignature::build<uint32_t, uint32_t, uint64_t>());
         InvokeNode* call_unbox_s_61;
         auto unbox_s_61_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs2);
         x86::Gp ret_val_unbox_s_61 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_unbox_s_61, &unbox_s, FuncSignature::build<uint32_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_s_61), ::asmjit::imm(unbox_s), FuncSignature::build<uint32_t, uint32_t, uint64_t>());
         InvokeNode* call_unbox_s_62;
         auto unbox_s_62_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs3);
         x86::Gp ret_val_unbox_s_62 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_unbox_s_62, &unbox_s, FuncSignature::build<uint32_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_s_62), ::asmjit::imm(unbox_s), FuncSignature::build<uint32_t, uint32_t, uint64_t>());
         InvokeNode* call_get_rm_63;
         x86::Gp ret_val_get_rm_63 = get_reg_Gp(cc, 8, false);
-        cc.invoke(&call_get_rm_63, (uintptr_t)&vm_impl::_get_rm, FuncSignature::build<uint8_t, uintptr_t, uint8_t>());
+        cc.invoke(::asmjit::Out(call_get_rm_63), (uintptr_t)&vm_impl::_get_rm, FuncSignature::build<uint8_t, uintptr_t, uint8_t>());
         InvokeNode* call_fmadd_s_59;
         auto fmadd_s_59_arg0 = ret_val_unbox_s_60;
         auto fmadd_s_59_arg1 = ret_val_unbox_s_61;
         auto fmadd_s_59_arg2 = ret_val_unbox_s_62;
         auto fmadd_s_59_arg4 = ret_val_get_rm_63;
         x86::Gp ret_val_fmadd_s_59 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_fmadd_s_59, &fmadd_s, FuncSignature::build<uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint8_t>());
+        cc.invoke(::asmjit::Out(call_fmadd_s_59), ::asmjit::imm(fmadd_s), FuncSignature::build<uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint8_t>());
         InvokeNode* call_NaNBox32_58;
         auto NaNBox32_58_arg0 = ret_val_fmadd_s_59;
         x86::Gp ret_val_NaNBox32_58 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_NaNBox32_58, (uintptr_t)&vm_impl::_NaNBox32, FuncSignature::build<uint64_t, uintptr_t, uint32_t>());
+        cc.invoke(::asmjit::Out(call_NaNBox32_58), (uintptr_t)&vm_impl::_NaNBox32, FuncSignature::build<uint64_t, uintptr_t, uint32_t>());
         mov(cc, get_ptr_for(jh, traits::F0+ rd),
               ret_val_NaNBox32_58);
         setArg(call_unbox_s_60, 0, static_cast<uint32_t>(traits::FLEN));
@@ -6401,7 +6401,7 @@ private:
         setRet(call_NaNBox32_58, 0, ret_val_NaNBox32_58);
         InvokeNode* call_fget_flags_64;
         x86::Gp ret_val_fget_flags_64 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_fget_flags_64, &fget_flags, FuncSignature::build<uint32_t>());
+        cc.invoke(::asmjit::Out(call_fget_flags_64), ::asmjit::imm(fget_flags), FuncSignature::build<uint32_t>());
         auto flags = ret_val_fget_flags_64;
         setRet(call_fget_flags_64, 0, ret_val_fget_flags_64);
         mov(cc, load_reg_from_mem(jh, traits::FCSR), gen_operation(cc, bor, (gen_operation(cc, band, load_reg_from_mem(jh, traits::FCSR), ~ static_cast<uint32_t>(traits::FFLAG_MASK))), (gen_operation(cc, band, flags, static_cast<uint32_t>(traits::FFLAG_MASK)))));
@@ -6429,10 +6429,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -6449,29 +6449,29 @@ private:
         InvokeNode* call_unbox_s_67;
         auto unbox_s_67_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs1);
         x86::Gp ret_val_unbox_s_67 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_unbox_s_67, &unbox_s, FuncSignature::build<uint32_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_s_67), ::asmjit::imm(unbox_s), FuncSignature::build<uint32_t, uint32_t, uint64_t>());
         InvokeNode* call_unbox_s_68;
         auto unbox_s_68_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs2);
         x86::Gp ret_val_unbox_s_68 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_unbox_s_68, &unbox_s, FuncSignature::build<uint32_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_s_68), ::asmjit::imm(unbox_s), FuncSignature::build<uint32_t, uint32_t, uint64_t>());
         InvokeNode* call_unbox_s_69;
         auto unbox_s_69_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs3);
         x86::Gp ret_val_unbox_s_69 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_unbox_s_69, &unbox_s, FuncSignature::build<uint32_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_s_69), ::asmjit::imm(unbox_s), FuncSignature::build<uint32_t, uint32_t, uint64_t>());
         InvokeNode* call_get_rm_70;
         x86::Gp ret_val_get_rm_70 = get_reg_Gp(cc, 8, false);
-        cc.invoke(&call_get_rm_70, (uintptr_t)&vm_impl::_get_rm, FuncSignature::build<uint8_t, uintptr_t, uint8_t>());
+        cc.invoke(::asmjit::Out(call_get_rm_70), (uintptr_t)&vm_impl::_get_rm, FuncSignature::build<uint8_t, uintptr_t, uint8_t>());
         InvokeNode* call_fmadd_s_66;
         auto fmadd_s_66_arg0 = ret_val_unbox_s_67;
         auto fmadd_s_66_arg1 = ret_val_unbox_s_68;
         auto fmadd_s_66_arg2 = ret_val_unbox_s_69;
         auto fmadd_s_66_arg4 = ret_val_get_rm_70;
         x86::Gp ret_val_fmadd_s_66 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_fmadd_s_66, &fmadd_s, FuncSignature::build<uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint8_t>());
+        cc.invoke(::asmjit::Out(call_fmadd_s_66), ::asmjit::imm(fmadd_s), FuncSignature::build<uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint8_t>());
         InvokeNode* call_NaNBox32_65;
         auto NaNBox32_65_arg0 = ret_val_fmadd_s_66;
         x86::Gp ret_val_NaNBox32_65 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_NaNBox32_65, (uintptr_t)&vm_impl::_NaNBox32, FuncSignature::build<uint64_t, uintptr_t, uint32_t>());
+        cc.invoke(::asmjit::Out(call_NaNBox32_65), (uintptr_t)&vm_impl::_NaNBox32, FuncSignature::build<uint64_t, uintptr_t, uint32_t>());
         mov(cc, get_ptr_for(jh, traits::F0+ rd),
               ret_val_NaNBox32_65);
         setArg(call_unbox_s_67, 0, static_cast<uint32_t>(traits::FLEN));
@@ -6497,7 +6497,7 @@ private:
         setRet(call_NaNBox32_65, 0, ret_val_NaNBox32_65);
         InvokeNode* call_fget_flags_71;
         x86::Gp ret_val_fget_flags_71 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_fget_flags_71, &fget_flags, FuncSignature::build<uint32_t>());
+        cc.invoke(::asmjit::Out(call_fget_flags_71), ::asmjit::imm(fget_flags), FuncSignature::build<uint32_t>());
         auto flags = ret_val_fget_flags_71;
         setRet(call_fget_flags_71, 0, ret_val_fget_flags_71);
         mov(cc, load_reg_from_mem(jh, traits::FCSR), gen_operation(cc, bor, (gen_operation(cc, band, load_reg_from_mem(jh, traits::FCSR), ~ static_cast<uint32_t>(traits::FFLAG_MASK))), (gen_operation(cc, band, flags, static_cast<uint32_t>(traits::FFLAG_MASK)))));
@@ -6525,10 +6525,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -6545,29 +6545,29 @@ private:
         InvokeNode* call_unbox_s_74;
         auto unbox_s_74_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs1);
         x86::Gp ret_val_unbox_s_74 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_unbox_s_74, &unbox_s, FuncSignature::build<uint32_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_s_74), ::asmjit::imm(unbox_s), FuncSignature::build<uint32_t, uint32_t, uint64_t>());
         InvokeNode* call_unbox_s_75;
         auto unbox_s_75_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs2);
         x86::Gp ret_val_unbox_s_75 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_unbox_s_75, &unbox_s, FuncSignature::build<uint32_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_s_75), ::asmjit::imm(unbox_s), FuncSignature::build<uint32_t, uint32_t, uint64_t>());
         InvokeNode* call_unbox_s_76;
         auto unbox_s_76_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs3);
         x86::Gp ret_val_unbox_s_76 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_unbox_s_76, &unbox_s, FuncSignature::build<uint32_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_s_76), ::asmjit::imm(unbox_s), FuncSignature::build<uint32_t, uint32_t, uint64_t>());
         InvokeNode* call_get_rm_77;
         x86::Gp ret_val_get_rm_77 = get_reg_Gp(cc, 8, false);
-        cc.invoke(&call_get_rm_77, (uintptr_t)&vm_impl::_get_rm, FuncSignature::build<uint8_t, uintptr_t, uint8_t>());
+        cc.invoke(::asmjit::Out(call_get_rm_77), (uintptr_t)&vm_impl::_get_rm, FuncSignature::build<uint8_t, uintptr_t, uint8_t>());
         InvokeNode* call_fmadd_s_73;
         auto fmadd_s_73_arg0 = ret_val_unbox_s_74;
         auto fmadd_s_73_arg1 = ret_val_unbox_s_75;
         auto fmadd_s_73_arg2 = ret_val_unbox_s_76;
         auto fmadd_s_73_arg4 = ret_val_get_rm_77;
         x86::Gp ret_val_fmadd_s_73 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_fmadd_s_73, &fmadd_s, FuncSignature::build<uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint8_t>());
+        cc.invoke(::asmjit::Out(call_fmadd_s_73), ::asmjit::imm(fmadd_s), FuncSignature::build<uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint8_t>());
         InvokeNode* call_NaNBox32_72;
         auto NaNBox32_72_arg0 = ret_val_fmadd_s_73;
         x86::Gp ret_val_NaNBox32_72 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_NaNBox32_72, (uintptr_t)&vm_impl::_NaNBox32, FuncSignature::build<uint64_t, uintptr_t, uint32_t>());
+        cc.invoke(::asmjit::Out(call_NaNBox32_72), (uintptr_t)&vm_impl::_NaNBox32, FuncSignature::build<uint64_t, uintptr_t, uint32_t>());
         mov(cc, get_ptr_for(jh, traits::F0+ rd),
               ret_val_NaNBox32_72);
         setArg(call_unbox_s_74, 0, static_cast<uint32_t>(traits::FLEN));
@@ -6593,7 +6593,7 @@ private:
         setRet(call_NaNBox32_72, 0, ret_val_NaNBox32_72);
         InvokeNode* call_fget_flags_78;
         x86::Gp ret_val_fget_flags_78 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_fget_flags_78, &fget_flags, FuncSignature::build<uint32_t>());
+        cc.invoke(::asmjit::Out(call_fget_flags_78), ::asmjit::imm(fget_flags), FuncSignature::build<uint32_t>());
         auto flags = ret_val_fget_flags_78;
         setRet(call_fget_flags_78, 0, ret_val_fget_flags_78);
         mov(cc, load_reg_from_mem(jh, traits::FCSR), gen_operation(cc, bor, (gen_operation(cc, band, load_reg_from_mem(jh, traits::FCSR), ~ static_cast<uint32_t>(traits::FFLAG_MASK))), (gen_operation(cc, band, flags, static_cast<uint32_t>(traits::FFLAG_MASK)))));
@@ -6619,10 +6619,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -6643,15 +6643,15 @@ private:
             InvokeNode* call_unbox_s_80;
             auto unbox_s_80_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs1);
             x86::Gp ret_val_unbox_s_80 = get_reg_Gp(cc, 32, false);
-            cc.invoke(&call_unbox_s_80, &unbox_s, FuncSignature::build<uint32_t, uint32_t, uint64_t>());
+            cc.invoke(::asmjit::Out(call_unbox_s_80), ::asmjit::imm(unbox_s), FuncSignature::build<uint32_t, uint32_t, uint64_t>());
             InvokeNode* call_get_rm_81;
             x86::Gp ret_val_get_rm_81 = get_reg_Gp(cc, 8, false);
-            cc.invoke(&call_get_rm_81, (uintptr_t)&vm_impl::_get_rm, FuncSignature::build<uint8_t, uintptr_t, uint8_t>());
+            cc.invoke(::asmjit::Out(call_get_rm_81), (uintptr_t)&vm_impl::_get_rm, FuncSignature::build<uint8_t, uintptr_t, uint8_t>());
             InvokeNode* call_f32toi32_79;
             auto f32toi32_79_arg0 = ret_val_unbox_s_80;
             auto f32toi32_79_arg1 = ret_val_get_rm_81;
             x86::Gp ret_val_f32toi32_79 = get_reg_Gp(cc, 32, false);
-            cc.invoke(&call_f32toi32_79, &f32toi32, FuncSignature::build<uint32_t, uint32_t, uint8_t>());
+            cc.invoke(::asmjit::Out(call_f32toi32_79), ::asmjit::imm(f32toi32), FuncSignature::build<uint32_t, uint32_t, uint8_t>());
             auto res = gen_ext(cc, 
                 gen_ext(cc, 
                     ret_val_f32toi32_79, 32, false), 32, true);
@@ -6671,7 +6671,7 @@ private:
             }
             InvokeNode* call_fget_flags_82;
             x86::Gp ret_val_fget_flags_82 = get_reg_Gp(cc, 32, false);
-            cc.invoke(&call_fget_flags_82, &fget_flags, FuncSignature::build<uint32_t>());
+            cc.invoke(::asmjit::Out(call_fget_flags_82), ::asmjit::imm(fget_flags), FuncSignature::build<uint32_t>());
             auto flags = ret_val_fget_flags_82;
             setRet(call_fget_flags_82, 0, ret_val_fget_flags_82);
             mov(cc, load_reg_from_mem(jh, traits::FCSR), gen_operation(cc, bor, (gen_operation(cc, band, load_reg_from_mem(jh, traits::FCSR), ~ static_cast<uint32_t>(traits::FFLAG_MASK))), (gen_operation(cc, band, flags, static_cast<uint32_t>(traits::FFLAG_MASK)))));
@@ -6698,10 +6698,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -6722,15 +6722,15 @@ private:
             InvokeNode* call_unbox_s_84;
             auto unbox_s_84_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs1);
             x86::Gp ret_val_unbox_s_84 = get_reg_Gp(cc, 32, false);
-            cc.invoke(&call_unbox_s_84, &unbox_s, FuncSignature::build<uint32_t, uint32_t, uint64_t>());
+            cc.invoke(::asmjit::Out(call_unbox_s_84), ::asmjit::imm(unbox_s), FuncSignature::build<uint32_t, uint32_t, uint64_t>());
             InvokeNode* call_get_rm_85;
             x86::Gp ret_val_get_rm_85 = get_reg_Gp(cc, 8, false);
-            cc.invoke(&call_get_rm_85, (uintptr_t)&vm_impl::_get_rm, FuncSignature::build<uint8_t, uintptr_t, uint8_t>());
+            cc.invoke(::asmjit::Out(call_get_rm_85), (uintptr_t)&vm_impl::_get_rm, FuncSignature::build<uint8_t, uintptr_t, uint8_t>());
             InvokeNode* call_f32toui32_83;
             auto f32toui32_83_arg0 = ret_val_unbox_s_84;
             auto f32toui32_83_arg1 = ret_val_get_rm_85;
             x86::Gp ret_val_f32toui32_83 = get_reg_Gp(cc, 32, false);
-            cc.invoke(&call_f32toui32_83, &f32toui32, FuncSignature::build<uint32_t, uint32_t, uint8_t>());
+            cc.invoke(::asmjit::Out(call_f32toui32_83), ::asmjit::imm(f32toui32), FuncSignature::build<uint32_t, uint32_t, uint8_t>());
             auto res = gen_ext(cc, 
                 gen_ext(cc, 
                     ret_val_f32toui32_83, 32, false), 32, true);
@@ -6750,7 +6750,7 @@ private:
             }
             InvokeNode* call_fget_flags_86;
             x86::Gp ret_val_fget_flags_86 = get_reg_Gp(cc, 32, false);
-            cc.invoke(&call_fget_flags_86, &fget_flags, FuncSignature::build<uint32_t>());
+            cc.invoke(::asmjit::Out(call_fget_flags_86), ::asmjit::imm(fget_flags), FuncSignature::build<uint32_t>());
             auto flags = ret_val_fget_flags_86;
             setRet(call_fget_flags_86, 0, ret_val_fget_flags_86);
             mov(cc, load_reg_from_mem(jh, traits::FCSR), gen_operation(cc, bor, (gen_operation(cc, band, load_reg_from_mem(jh, traits::FCSR), ~ static_cast<uint32_t>(traits::FFLAG_MASK))), (gen_operation(cc, band, flags, static_cast<uint32_t>(traits::FFLAG_MASK)))));
@@ -6777,10 +6777,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -6800,17 +6800,17 @@ private:
         else {
             InvokeNode* call_get_rm_89;
             x86::Gp ret_val_get_rm_89 = get_reg_Gp(cc, 8, false);
-            cc.invoke(&call_get_rm_89, (uintptr_t)&vm_impl::_get_rm, FuncSignature::build<uint8_t, uintptr_t, uint8_t>());
+            cc.invoke(::asmjit::Out(call_get_rm_89), (uintptr_t)&vm_impl::_get_rm, FuncSignature::build<uint8_t, uintptr_t, uint8_t>());
             InvokeNode* call_i32tof32_88;
             auto i32tof32_88_arg0 = gen_ext(cc, 
                 load_reg_from_mem_Gp(jh, traits::X0 + rs1), 32, false);
             auto i32tof32_88_arg1 = ret_val_get_rm_89;
             x86::Gp ret_val_i32tof32_88 = get_reg_Gp(cc, 32, false);
-            cc.invoke(&call_i32tof32_88, &i32tof32, FuncSignature::build<uint32_t, uint32_t, uint8_t>());
+            cc.invoke(::asmjit::Out(call_i32tof32_88), ::asmjit::imm(i32tof32), FuncSignature::build<uint32_t, uint32_t, uint8_t>());
             InvokeNode* call_NaNBox32_87;
             auto NaNBox32_87_arg0 = ret_val_i32tof32_88;
             x86::Gp ret_val_NaNBox32_87 = get_reg_Gp(cc, 64, false);
-            cc.invoke(&call_NaNBox32_87, (uintptr_t)&vm_impl::_NaNBox32, FuncSignature::build<uint64_t, uintptr_t, uint32_t>());
+            cc.invoke(::asmjit::Out(call_NaNBox32_87), (uintptr_t)&vm_impl::_NaNBox32, FuncSignature::build<uint64_t, uintptr_t, uint32_t>());
             mov(cc, get_ptr_for(jh, traits::F0+ rd),
                   ret_val_NaNBox32_87);
             setArg(call_get_rm_89, 0, reinterpret_cast<uintptr_t>(this));
@@ -6824,7 +6824,7 @@ private:
             setRet(call_NaNBox32_87, 0, ret_val_NaNBox32_87);
             InvokeNode* call_fget_flags_90;
             x86::Gp ret_val_fget_flags_90 = get_reg_Gp(cc, 32, false);
-            cc.invoke(&call_fget_flags_90, &fget_flags, FuncSignature::build<uint32_t>());
+            cc.invoke(::asmjit::Out(call_fget_flags_90), ::asmjit::imm(fget_flags), FuncSignature::build<uint32_t>());
             auto flags = ret_val_fget_flags_90;
             setRet(call_fget_flags_90, 0, ret_val_fget_flags_90);
             mov(cc, load_reg_from_mem(jh, traits::FCSR), gen_operation(cc, bor, (gen_operation(cc, band, load_reg_from_mem(jh, traits::FCSR), ~ static_cast<uint32_t>(traits::FFLAG_MASK))), (gen_operation(cc, band, flags, static_cast<uint32_t>(traits::FFLAG_MASK)))));
@@ -6851,10 +6851,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -6874,17 +6874,17 @@ private:
         else {
             InvokeNode* call_get_rm_93;
             x86::Gp ret_val_get_rm_93 = get_reg_Gp(cc, 8, false);
-            cc.invoke(&call_get_rm_93, (uintptr_t)&vm_impl::_get_rm, FuncSignature::build<uint8_t, uintptr_t, uint8_t>());
+            cc.invoke(::asmjit::Out(call_get_rm_93), (uintptr_t)&vm_impl::_get_rm, FuncSignature::build<uint8_t, uintptr_t, uint8_t>());
             InvokeNode* call_ui32tof32_92;
             auto ui32tof32_92_arg0 = gen_ext(cc, 
                 load_reg_from_mem_Gp(jh, traits::X0 + rs1), 32, false);
             auto ui32tof32_92_arg1 = ret_val_get_rm_93;
             x86::Gp ret_val_ui32tof32_92 = get_reg_Gp(cc, 32, false);
-            cc.invoke(&call_ui32tof32_92, &ui32tof32, FuncSignature::build<uint32_t, uint32_t, uint8_t>());
+            cc.invoke(::asmjit::Out(call_ui32tof32_92), ::asmjit::imm(ui32tof32), FuncSignature::build<uint32_t, uint32_t, uint8_t>());
             InvokeNode* call_NaNBox32_91;
             auto NaNBox32_91_arg0 = ret_val_ui32tof32_92;
             x86::Gp ret_val_NaNBox32_91 = get_reg_Gp(cc, 64, false);
-            cc.invoke(&call_NaNBox32_91, (uintptr_t)&vm_impl::_NaNBox32, FuncSignature::build<uint64_t, uintptr_t, uint32_t>());
+            cc.invoke(::asmjit::Out(call_NaNBox32_91), (uintptr_t)&vm_impl::_NaNBox32, FuncSignature::build<uint64_t, uintptr_t, uint32_t>());
             mov(cc, get_ptr_for(jh, traits::F0+ rd),
                   ret_val_NaNBox32_91);
             setArg(call_get_rm_93, 0, reinterpret_cast<uintptr_t>(this));
@@ -6898,7 +6898,7 @@ private:
             setRet(call_NaNBox32_91, 0, ret_val_NaNBox32_91);
             InvokeNode* call_fget_flags_94;
             x86::Gp ret_val_fget_flags_94 = get_reg_Gp(cc, 32, false);
-            cc.invoke(&call_fget_flags_94, &fget_flags, FuncSignature::build<uint32_t>());
+            cc.invoke(::asmjit::Out(call_fget_flags_94), ::asmjit::imm(fget_flags), FuncSignature::build<uint32_t>());
             auto flags = ret_val_fget_flags_94;
             setRet(call_fget_flags_94, 0, ret_val_fget_flags_94);
             mov(cc, load_reg_from_mem(jh, traits::FCSR), gen_operation(cc, bor, (gen_operation(cc, band, load_reg_from_mem(jh, traits::FCSR), ~ static_cast<uint32_t>(traits::FFLAG_MASK))), (gen_operation(cc, band, flags, static_cast<uint32_t>(traits::FFLAG_MASK)))));
@@ -6925,10 +6925,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -6945,16 +6945,16 @@ private:
         InvokeNode* call_unbox_s_96;
         auto unbox_s_96_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs2);
         x86::Gp ret_val_unbox_s_96 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_unbox_s_96, &unbox_s, FuncSignature::build<uint32_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_s_96), ::asmjit::imm(unbox_s), FuncSignature::build<uint32_t, uint32_t, uint64_t>());
         InvokeNode* call_unbox_s_97;
         auto unbox_s_97_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs1);
         x86::Gp ret_val_unbox_s_97 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_unbox_s_97, &unbox_s, FuncSignature::build<uint32_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_s_97), ::asmjit::imm(unbox_s), FuncSignature::build<uint32_t, uint32_t, uint64_t>());
         InvokeNode* call_NaNBox32_95;
         auto NaNBox32_95_arg0 = gen_operation(cc, bor, gen_operation(cc, shl, gen_ext(cc, gen_slice(cc, ret_val_unbox_s_96, (uint32_t)(31), (uint32_t)(31-31+1)), 32, false), (uint32_t)31), 
                 gen_ext(cc, gen_slice(cc, ret_val_unbox_s_97, (uint32_t)(0), (uint32_t)(30-0+1)), 32, false));
         x86::Gp ret_val_NaNBox32_95 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_NaNBox32_95, (uintptr_t)&vm_impl::_NaNBox32, FuncSignature::build<uint64_t, uintptr_t, uint32_t>());
+        cc.invoke(::asmjit::Out(call_NaNBox32_95), (uintptr_t)&vm_impl::_NaNBox32, FuncSignature::build<uint64_t, uintptr_t, uint32_t>());
         mov(cc, get_ptr_for(jh, traits::F0+ rd),
               ret_val_NaNBox32_95);
         setArg(call_unbox_s_96, 0, static_cast<uint32_t>(traits::FLEN));
@@ -6988,10 +6988,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -7008,16 +7008,16 @@ private:
         InvokeNode* call_unbox_s_99;
         auto unbox_s_99_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs2);
         x86::Gp ret_val_unbox_s_99 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_unbox_s_99, &unbox_s, FuncSignature::build<uint32_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_s_99), ::asmjit::imm(unbox_s), FuncSignature::build<uint32_t, uint32_t, uint64_t>());
         InvokeNode* call_unbox_s_100;
         auto unbox_s_100_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs1);
         x86::Gp ret_val_unbox_s_100 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_unbox_s_100, &unbox_s, FuncSignature::build<uint32_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_s_100), ::asmjit::imm(unbox_s), FuncSignature::build<uint32_t, uint32_t, uint64_t>());
         InvokeNode* call_NaNBox32_98;
         auto NaNBox32_98_arg0 = gen_operation(cc, bor, gen_operation(cc, shl, gen_ext(cc, gen_operation( cc, band, gen_operation(cc, bnot, gen_slice(cc, ret_val_unbox_s_99, (uint32_t)(31), (uint32_t)(31-31+1))), (uint8_t)((1ULL<<1)-1)), 32, false), (uint32_t)31), 
                 gen_ext(cc, gen_slice(cc, ret_val_unbox_s_100, (uint32_t)(0), (uint32_t)(30-0+1)), 32, false));
         x86::Gp ret_val_NaNBox32_98 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_NaNBox32_98, (uintptr_t)&vm_impl::_NaNBox32, FuncSignature::build<uint64_t, uintptr_t, uint32_t>());
+        cc.invoke(::asmjit::Out(call_NaNBox32_98), (uintptr_t)&vm_impl::_NaNBox32, FuncSignature::build<uint64_t, uintptr_t, uint32_t>());
         mov(cc, get_ptr_for(jh, traits::F0+ rd),
               ret_val_NaNBox32_98);
         setArg(call_unbox_s_99, 0, static_cast<uint32_t>(traits::FLEN));
@@ -7051,10 +7051,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -7071,15 +7071,15 @@ private:
         InvokeNode* call_unbox_s_102;
         auto unbox_s_102_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs2);
         x86::Gp ret_val_unbox_s_102 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_unbox_s_102, &unbox_s, FuncSignature::build<uint32_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_s_102), ::asmjit::imm(unbox_s), FuncSignature::build<uint32_t, uint32_t, uint64_t>());
         InvokeNode* call_unbox_s_103;
         auto unbox_s_103_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs1);
         x86::Gp ret_val_unbox_s_103 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_unbox_s_103, &unbox_s, FuncSignature::build<uint32_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_s_103), ::asmjit::imm(unbox_s), FuncSignature::build<uint32_t, uint32_t, uint64_t>());
         InvokeNode* call_NaNBox32_101;
         auto NaNBox32_101_arg0 = gen_operation(cc, bxor, (gen_operation(cc, band, ret_val_unbox_s_102, ((uint32_t)1<<31))), ret_val_unbox_s_103);
         x86::Gp ret_val_NaNBox32_101 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_NaNBox32_101, (uintptr_t)&vm_impl::_NaNBox32, FuncSignature::build<uint64_t, uintptr_t, uint32_t>());
+        cc.invoke(::asmjit::Out(call_NaNBox32_101), (uintptr_t)&vm_impl::_NaNBox32, FuncSignature::build<uint64_t, uintptr_t, uint32_t>());
         mov(cc, get_ptr_for(jh, traits::F0+ rd),
               ret_val_NaNBox32_101);
         setArg(call_unbox_s_102, 0, static_cast<uint32_t>(traits::FLEN));
@@ -7112,10 +7112,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -7162,10 +7162,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -7187,7 +7187,7 @@ private:
             auto NaNBox32_104_arg0 = gen_ext(cc, 
                 load_reg_from_mem_Gp(jh, traits::X0 + rs1), 32, false);
             x86::Gp ret_val_NaNBox32_104 = get_reg_Gp(cc, 64, false);
-            cc.invoke(&call_NaNBox32_104, (uintptr_t)&vm_impl::_NaNBox32, FuncSignature::build<uint64_t, uintptr_t, uint32_t>());
+            cc.invoke(::asmjit::Out(call_NaNBox32_104), (uintptr_t)&vm_impl::_NaNBox32, FuncSignature::build<uint64_t, uintptr_t, uint32_t>());
             mov(cc, get_ptr_for(jh, traits::F0+ rd),
                   ret_val_NaNBox32_104);
             setArg(call_NaNBox32_104, 0, reinterpret_cast<uintptr_t>(this));
@@ -7216,10 +7216,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -7240,16 +7240,16 @@ private:
             InvokeNode* call_unbox_s_106;
             auto unbox_s_106_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs1);
             x86::Gp ret_val_unbox_s_106 = get_reg_Gp(cc, 32, false);
-            cc.invoke(&call_unbox_s_106, &unbox_s, FuncSignature::build<uint32_t, uint32_t, uint64_t>());
+            cc.invoke(::asmjit::Out(call_unbox_s_106), ::asmjit::imm(unbox_s), FuncSignature::build<uint32_t, uint32_t, uint64_t>());
             InvokeNode* call_unbox_s_107;
             auto unbox_s_107_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs2);
             x86::Gp ret_val_unbox_s_107 = get_reg_Gp(cc, 32, false);
-            cc.invoke(&call_unbox_s_107, &unbox_s, FuncSignature::build<uint32_t, uint32_t, uint64_t>());
+            cc.invoke(::asmjit::Out(call_unbox_s_107), ::asmjit::imm(unbox_s), FuncSignature::build<uint32_t, uint32_t, uint64_t>());
             InvokeNode* call_fcmp_s_105;
             auto fcmp_s_105_arg0 = ret_val_unbox_s_106;
             auto fcmp_s_105_arg1 = ret_val_unbox_s_107;
             x86::Gp ret_val_fcmp_s_105 = get_reg_Gp(cc, 32, false);
-            cc.invoke(&call_fcmp_s_105, &fcmp_s, FuncSignature::build<uint32_t, uint32_t, uint32_t, uint32_t>());
+            cc.invoke(::asmjit::Out(call_fcmp_s_105), ::asmjit::imm(fcmp_s), FuncSignature::build<uint32_t, uint32_t, uint32_t, uint32_t>());
             auto res = ret_val_fcmp_s_105;
             setArg(call_unbox_s_106, 0, static_cast<uint32_t>(traits::FLEN));
             setArg(call_unbox_s_106, 1, unbox_s_106_arg1);
@@ -7267,7 +7267,7 @@ private:
             }
             InvokeNode* call_fget_flags_108;
             x86::Gp ret_val_fget_flags_108 = get_reg_Gp(cc, 32, false);
-            cc.invoke(&call_fget_flags_108, &fget_flags, FuncSignature::build<uint32_t>());
+            cc.invoke(::asmjit::Out(call_fget_flags_108), ::asmjit::imm(fget_flags), FuncSignature::build<uint32_t>());
             auto flags = ret_val_fget_flags_108;
             setRet(call_fget_flags_108, 0, ret_val_fget_flags_108);
             mov(cc, load_reg_from_mem(jh, traits::FCSR), gen_operation(cc, bor, (gen_operation(cc, band, load_reg_from_mem(jh, traits::FCSR), ~ static_cast<uint32_t>(traits::FFLAG_MASK))), (gen_operation(cc, band, flags, static_cast<uint32_t>(traits::FFLAG_MASK)))));
@@ -7294,10 +7294,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -7318,16 +7318,16 @@ private:
             InvokeNode* call_unbox_s_110;
             auto unbox_s_110_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs1);
             x86::Gp ret_val_unbox_s_110 = get_reg_Gp(cc, 32, false);
-            cc.invoke(&call_unbox_s_110, &unbox_s, FuncSignature::build<uint32_t, uint32_t, uint64_t>());
+            cc.invoke(::asmjit::Out(call_unbox_s_110), ::asmjit::imm(unbox_s), FuncSignature::build<uint32_t, uint32_t, uint64_t>());
             InvokeNode* call_unbox_s_111;
             auto unbox_s_111_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs2);
             x86::Gp ret_val_unbox_s_111 = get_reg_Gp(cc, 32, false);
-            cc.invoke(&call_unbox_s_111, &unbox_s, FuncSignature::build<uint32_t, uint32_t, uint64_t>());
+            cc.invoke(::asmjit::Out(call_unbox_s_111), ::asmjit::imm(unbox_s), FuncSignature::build<uint32_t, uint32_t, uint64_t>());
             InvokeNode* call_fcmp_s_109;
             auto fcmp_s_109_arg0 = ret_val_unbox_s_110;
             auto fcmp_s_109_arg1 = ret_val_unbox_s_111;
             x86::Gp ret_val_fcmp_s_109 = get_reg_Gp(cc, 32, false);
-            cc.invoke(&call_fcmp_s_109, &fcmp_s, FuncSignature::build<uint32_t, uint32_t, uint32_t, uint32_t>());
+            cc.invoke(::asmjit::Out(call_fcmp_s_109), ::asmjit::imm(fcmp_s), FuncSignature::build<uint32_t, uint32_t, uint32_t, uint32_t>());
             auto res = ret_val_fcmp_s_109;
             setArg(call_unbox_s_110, 0, static_cast<uint32_t>(traits::FLEN));
             setArg(call_unbox_s_110, 1, unbox_s_110_arg1);
@@ -7345,7 +7345,7 @@ private:
             }
             InvokeNode* call_fget_flags_112;
             x86::Gp ret_val_fget_flags_112 = get_reg_Gp(cc, 32, false);
-            cc.invoke(&call_fget_flags_112, &fget_flags, FuncSignature::build<uint32_t>());
+            cc.invoke(::asmjit::Out(call_fget_flags_112), ::asmjit::imm(fget_flags), FuncSignature::build<uint32_t>());
             auto flags = ret_val_fget_flags_112;
             setRet(call_fget_flags_112, 0, ret_val_fget_flags_112);
             mov(cc, load_reg_from_mem(jh, traits::FCSR), gen_operation(cc, bor, (gen_operation(cc, band, load_reg_from_mem(jh, traits::FCSR), ~ static_cast<uint32_t>(traits::FFLAG_MASK))), (gen_operation(cc, band, flags, static_cast<uint32_t>(traits::FFLAG_MASK)))));
@@ -7372,10 +7372,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -7396,16 +7396,16 @@ private:
             InvokeNode* call_unbox_s_114;
             auto unbox_s_114_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs1);
             x86::Gp ret_val_unbox_s_114 = get_reg_Gp(cc, 32, false);
-            cc.invoke(&call_unbox_s_114, &unbox_s, FuncSignature::build<uint32_t, uint32_t, uint64_t>());
+            cc.invoke(::asmjit::Out(call_unbox_s_114), ::asmjit::imm(unbox_s), FuncSignature::build<uint32_t, uint32_t, uint64_t>());
             InvokeNode* call_unbox_s_115;
             auto unbox_s_115_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs2);
             x86::Gp ret_val_unbox_s_115 = get_reg_Gp(cc, 32, false);
-            cc.invoke(&call_unbox_s_115, &unbox_s, FuncSignature::build<uint32_t, uint32_t, uint64_t>());
+            cc.invoke(::asmjit::Out(call_unbox_s_115), ::asmjit::imm(unbox_s), FuncSignature::build<uint32_t, uint32_t, uint64_t>());
             InvokeNode* call_fcmp_s_113;
             auto fcmp_s_113_arg0 = ret_val_unbox_s_114;
             auto fcmp_s_113_arg1 = ret_val_unbox_s_115;
             x86::Gp ret_val_fcmp_s_113 = get_reg_Gp(cc, 32, false);
-            cc.invoke(&call_fcmp_s_113, &fcmp_s, FuncSignature::build<uint32_t, uint32_t, uint32_t, uint32_t>());
+            cc.invoke(::asmjit::Out(call_fcmp_s_113), ::asmjit::imm(fcmp_s), FuncSignature::build<uint32_t, uint32_t, uint32_t, uint32_t>());
             auto res = ret_val_fcmp_s_113;
             setArg(call_unbox_s_114, 0, static_cast<uint32_t>(traits::FLEN));
             setArg(call_unbox_s_114, 1, unbox_s_114_arg1);
@@ -7423,7 +7423,7 @@ private:
             }
             InvokeNode* call_fget_flags_116;
             x86::Gp ret_val_fget_flags_116 = get_reg_Gp(cc, 32, false);
-            cc.invoke(&call_fget_flags_116, &fget_flags, FuncSignature::build<uint32_t>());
+            cc.invoke(::asmjit::Out(call_fget_flags_116), ::asmjit::imm(fget_flags), FuncSignature::build<uint32_t>());
             auto flags = ret_val_fget_flags_116;
             setRet(call_fget_flags_116, 0, ret_val_fget_flags_116);
             mov(cc, load_reg_from_mem(jh, traits::FCSR), gen_operation(cc, bor, (gen_operation(cc, band, load_reg_from_mem(jh, traits::FCSR), ~ static_cast<uint32_t>(traits::FFLAG_MASK))), (gen_operation(cc, band, flags, static_cast<uint32_t>(traits::FFLAG_MASK)))));
@@ -7449,10 +7449,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -7473,11 +7473,11 @@ private:
             InvokeNode* call_unbox_s_118;
             auto unbox_s_118_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs1);
             x86::Gp ret_val_unbox_s_118 = get_reg_Gp(cc, 32, false);
-            cc.invoke(&call_unbox_s_118, &unbox_s, FuncSignature::build<uint32_t, uint32_t, uint64_t>());
+            cc.invoke(::asmjit::Out(call_unbox_s_118), ::asmjit::imm(unbox_s), FuncSignature::build<uint32_t, uint32_t, uint64_t>());
             InvokeNode* call_fclass_s_117;
             auto fclass_s_117_arg0 = ret_val_unbox_s_118;
             x86::Gp ret_val_fclass_s_117 = get_reg_Gp(cc, 32, false);
-            cc.invoke(&call_fclass_s_117, &fclass_s, FuncSignature::build<uint32_t, uint32_t>());
+            cc.invoke(::asmjit::Out(call_fclass_s_117), ::asmjit::imm(fclass_s), FuncSignature::build<uint32_t, uint32_t>());
             auto res = ret_val_fclass_s_117;
             setArg(call_unbox_s_118, 0, static_cast<uint32_t>(traits::FLEN));
             setArg(call_unbox_s_118, 1, unbox_s_118_arg1);
@@ -7511,10 +7511,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -7535,7 +7535,7 @@ private:
         InvokeNode* call_NaNBox32_119;
         auto NaNBox32_119_arg0 = res;
         x86::Gp ret_val_NaNBox32_119 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_NaNBox32_119, (uintptr_t)&vm_impl::_NaNBox32, FuncSignature::build<uint64_t, uintptr_t, uint32_t>());
+        cc.invoke(::asmjit::Out(call_NaNBox32_119), (uintptr_t)&vm_impl::_NaNBox32, FuncSignature::build<uint64_t, uintptr_t, uint32_t>());
         mov(cc, get_ptr_for(jh, traits::F0+ rd+8),
               ret_val_NaNBox32_119);
         setArg(call_NaNBox32_119, 0, reinterpret_cast<uintptr_t>(this));
@@ -7563,10 +7563,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -7605,10 +7605,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -7629,7 +7629,7 @@ private:
         InvokeNode* call_NaNBox32_120;
         auto NaNBox32_120_arg0 = res;
         x86::Gp ret_val_NaNBox32_120 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_NaNBox32_120, (uintptr_t)&vm_impl::_NaNBox32, FuncSignature::build<uint64_t, uintptr_t, uint32_t>());
+        cc.invoke(::asmjit::Out(call_NaNBox32_120), (uintptr_t)&vm_impl::_NaNBox32, FuncSignature::build<uint64_t, uintptr_t, uint32_t>());
         mov(cc, get_ptr_for(jh, traits::F0+ rd),
               ret_val_NaNBox32_120);
         setArg(call_NaNBox32_120, 0, reinterpret_cast<uintptr_t>(this));
@@ -7656,10 +7656,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -7699,10 +7699,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -7725,7 +7725,7 @@ private:
             InvokeNode* call_NaNBox64_121;
             auto NaNBox64_121_arg0 = gen_read_mem(jh, traits::MEM, offs, 8);
             x86::Gp ret_val_NaNBox64_121 = get_reg_Gp(cc, 64, false);
-            cc.invoke(&call_NaNBox64_121, (uintptr_t)&vm_impl::_NaNBox64, FuncSignature::build<uint64_t, uintptr_t, uint64_t>());
+            cc.invoke(::asmjit::Out(call_NaNBox64_121), (uintptr_t)&vm_impl::_NaNBox64, FuncSignature::build<uint64_t, uintptr_t, uint64_t>());
             mov(cc, get_ptr_for(jh, traits::F0+ rd),
                   ret_val_NaNBox64_121);
             setArg(call_NaNBox64_121, 0, reinterpret_cast<uintptr_t>(this));
@@ -7754,10 +7754,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -7803,10 +7803,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -7823,24 +7823,24 @@ private:
         InvokeNode* call_unbox_d_124;
         auto unbox_d_124_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs1);
         x86::Gp ret_val_unbox_d_124 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_unbox_d_124, &unbox_d, FuncSignature::build<uint64_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_d_124), ::asmjit::imm(unbox_d), FuncSignature::build<uint64_t, uint32_t, uint64_t>());
         InvokeNode* call_unbox_d_125;
         auto unbox_d_125_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs2);
         x86::Gp ret_val_unbox_d_125 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_unbox_d_125, &unbox_d, FuncSignature::build<uint64_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_d_125), ::asmjit::imm(unbox_d), FuncSignature::build<uint64_t, uint32_t, uint64_t>());
         InvokeNode* call_get_rm_126;
         x86::Gp ret_val_get_rm_126 = get_reg_Gp(cc, 8, false);
-        cc.invoke(&call_get_rm_126, (uintptr_t)&vm_impl::_get_rm, FuncSignature::build<uint8_t, uintptr_t, uint8_t>());
+        cc.invoke(::asmjit::Out(call_get_rm_126), (uintptr_t)&vm_impl::_get_rm, FuncSignature::build<uint8_t, uintptr_t, uint8_t>());
         InvokeNode* call_fadd_d_123;
         auto fadd_d_123_arg0 = ret_val_unbox_d_124;
         auto fadd_d_123_arg1 = ret_val_unbox_d_125;
         auto fadd_d_123_arg2 = ret_val_get_rm_126;
         x86::Gp ret_val_fadd_d_123 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_fadd_d_123, &fadd_d, FuncSignature::build<uint64_t, uint64_t, uint64_t, uint8_t>());
+        cc.invoke(::asmjit::Out(call_fadd_d_123), ::asmjit::imm(fadd_d), FuncSignature::build<uint64_t, uint64_t, uint64_t, uint8_t>());
         InvokeNode* call_NaNBox64_122;
         auto NaNBox64_122_arg0 = ret_val_fadd_d_123;
         x86::Gp ret_val_NaNBox64_122 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_NaNBox64_122, (uintptr_t)&vm_impl::_NaNBox64, FuncSignature::build<uint64_t, uintptr_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_NaNBox64_122), (uintptr_t)&vm_impl::_NaNBox64, FuncSignature::build<uint64_t, uintptr_t, uint64_t>());
         mov(cc, get_ptr_for(jh, traits::F0+ rd),
               ret_val_NaNBox64_122);
         setArg(call_unbox_d_124, 0, static_cast<uint32_t>(traits::FLEN));
@@ -7861,7 +7861,7 @@ private:
         setRet(call_NaNBox64_122, 0, ret_val_NaNBox64_122);
         InvokeNode* call_fget_flags_127;
         x86::Gp ret_val_fget_flags_127 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_fget_flags_127, &fget_flags, FuncSignature::build<uint32_t>());
+        cc.invoke(::asmjit::Out(call_fget_flags_127), ::asmjit::imm(fget_flags), FuncSignature::build<uint32_t>());
         auto flags = ret_val_fget_flags_127;
         setRet(call_fget_flags_127, 0, ret_val_fget_flags_127);
         mov(cc, load_reg_from_mem(jh, traits::FCSR), gen_operation(cc, bor, (gen_operation(cc, band, load_reg_from_mem(jh, traits::FCSR), ~ static_cast<uint32_t>(traits::FFLAG_MASK))), (gen_operation(cc, band, flags, static_cast<uint32_t>(traits::FFLAG_MASK)))));
@@ -7888,10 +7888,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -7908,24 +7908,24 @@ private:
         InvokeNode* call_unbox_d_130;
         auto unbox_d_130_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs1);
         x86::Gp ret_val_unbox_d_130 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_unbox_d_130, &unbox_d, FuncSignature::build<uint64_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_d_130), ::asmjit::imm(unbox_d), FuncSignature::build<uint64_t, uint32_t, uint64_t>());
         InvokeNode* call_unbox_d_131;
         auto unbox_d_131_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs2);
         x86::Gp ret_val_unbox_d_131 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_unbox_d_131, &unbox_d, FuncSignature::build<uint64_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_d_131), ::asmjit::imm(unbox_d), FuncSignature::build<uint64_t, uint32_t, uint64_t>());
         InvokeNode* call_get_rm_132;
         x86::Gp ret_val_get_rm_132 = get_reg_Gp(cc, 8, false);
-        cc.invoke(&call_get_rm_132, (uintptr_t)&vm_impl::_get_rm, FuncSignature::build<uint8_t, uintptr_t, uint8_t>());
+        cc.invoke(::asmjit::Out(call_get_rm_132), (uintptr_t)&vm_impl::_get_rm, FuncSignature::build<uint8_t, uintptr_t, uint8_t>());
         InvokeNode* call_fsub_d_129;
         auto fsub_d_129_arg0 = ret_val_unbox_d_130;
         auto fsub_d_129_arg1 = ret_val_unbox_d_131;
         auto fsub_d_129_arg2 = ret_val_get_rm_132;
         x86::Gp ret_val_fsub_d_129 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_fsub_d_129, &fsub_d, FuncSignature::build<uint64_t, uint64_t, uint64_t, uint8_t>());
+        cc.invoke(::asmjit::Out(call_fsub_d_129), ::asmjit::imm(fsub_d), FuncSignature::build<uint64_t, uint64_t, uint64_t, uint8_t>());
         InvokeNode* call_NaNBox64_128;
         auto NaNBox64_128_arg0 = ret_val_fsub_d_129;
         x86::Gp ret_val_NaNBox64_128 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_NaNBox64_128, (uintptr_t)&vm_impl::_NaNBox64, FuncSignature::build<uint64_t, uintptr_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_NaNBox64_128), (uintptr_t)&vm_impl::_NaNBox64, FuncSignature::build<uint64_t, uintptr_t, uint64_t>());
         mov(cc, get_ptr_for(jh, traits::F0+ rd),
               ret_val_NaNBox64_128);
         setArg(call_unbox_d_130, 0, static_cast<uint32_t>(traits::FLEN));
@@ -7946,7 +7946,7 @@ private:
         setRet(call_NaNBox64_128, 0, ret_val_NaNBox64_128);
         InvokeNode* call_fget_flags_133;
         x86::Gp ret_val_fget_flags_133 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_fget_flags_133, &fget_flags, FuncSignature::build<uint32_t>());
+        cc.invoke(::asmjit::Out(call_fget_flags_133), ::asmjit::imm(fget_flags), FuncSignature::build<uint32_t>());
         auto flags = ret_val_fget_flags_133;
         setRet(call_fget_flags_133, 0, ret_val_fget_flags_133);
         mov(cc, load_reg_from_mem(jh, traits::FCSR), gen_operation(cc, bor, (gen_operation(cc, band, load_reg_from_mem(jh, traits::FCSR), ~ static_cast<uint32_t>(traits::FFLAG_MASK))), (gen_operation(cc, band, flags, static_cast<uint32_t>(traits::FFLAG_MASK)))));
@@ -7973,10 +7973,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -7993,24 +7993,24 @@ private:
         InvokeNode* call_unbox_d_136;
         auto unbox_d_136_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs1);
         x86::Gp ret_val_unbox_d_136 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_unbox_d_136, &unbox_d, FuncSignature::build<uint64_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_d_136), ::asmjit::imm(unbox_d), FuncSignature::build<uint64_t, uint32_t, uint64_t>());
         InvokeNode* call_unbox_d_137;
         auto unbox_d_137_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs2);
         x86::Gp ret_val_unbox_d_137 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_unbox_d_137, &unbox_d, FuncSignature::build<uint64_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_d_137), ::asmjit::imm(unbox_d), FuncSignature::build<uint64_t, uint32_t, uint64_t>());
         InvokeNode* call_get_rm_138;
         x86::Gp ret_val_get_rm_138 = get_reg_Gp(cc, 8, false);
-        cc.invoke(&call_get_rm_138, (uintptr_t)&vm_impl::_get_rm, FuncSignature::build<uint8_t, uintptr_t, uint8_t>());
+        cc.invoke(::asmjit::Out(call_get_rm_138), (uintptr_t)&vm_impl::_get_rm, FuncSignature::build<uint8_t, uintptr_t, uint8_t>());
         InvokeNode* call_fmul_d_135;
         auto fmul_d_135_arg0 = ret_val_unbox_d_136;
         auto fmul_d_135_arg1 = ret_val_unbox_d_137;
         auto fmul_d_135_arg2 = ret_val_get_rm_138;
         x86::Gp ret_val_fmul_d_135 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_fmul_d_135, &fmul_d, FuncSignature::build<uint64_t, uint64_t, uint64_t, uint8_t>());
+        cc.invoke(::asmjit::Out(call_fmul_d_135), ::asmjit::imm(fmul_d), FuncSignature::build<uint64_t, uint64_t, uint64_t, uint8_t>());
         InvokeNode* call_NaNBox64_134;
         auto NaNBox64_134_arg0 = ret_val_fmul_d_135;
         x86::Gp ret_val_NaNBox64_134 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_NaNBox64_134, (uintptr_t)&vm_impl::_NaNBox64, FuncSignature::build<uint64_t, uintptr_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_NaNBox64_134), (uintptr_t)&vm_impl::_NaNBox64, FuncSignature::build<uint64_t, uintptr_t, uint64_t>());
         mov(cc, get_ptr_for(jh, traits::F0+ rd),
               ret_val_NaNBox64_134);
         setArg(call_unbox_d_136, 0, static_cast<uint32_t>(traits::FLEN));
@@ -8031,7 +8031,7 @@ private:
         setRet(call_NaNBox64_134, 0, ret_val_NaNBox64_134);
         InvokeNode* call_fget_flags_139;
         x86::Gp ret_val_fget_flags_139 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_fget_flags_139, &fget_flags, FuncSignature::build<uint32_t>());
+        cc.invoke(::asmjit::Out(call_fget_flags_139), ::asmjit::imm(fget_flags), FuncSignature::build<uint32_t>());
         auto flags = ret_val_fget_flags_139;
         setRet(call_fget_flags_139, 0, ret_val_fget_flags_139);
         mov(cc, load_reg_from_mem(jh, traits::FCSR), gen_operation(cc, bor, (gen_operation(cc, band, load_reg_from_mem(jh, traits::FCSR), ~ static_cast<uint32_t>(traits::FFLAG_MASK))), (gen_operation(cc, band, flags, static_cast<uint32_t>(traits::FFLAG_MASK)))));
@@ -8058,10 +8058,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -8078,24 +8078,24 @@ private:
         InvokeNode* call_unbox_d_142;
         auto unbox_d_142_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs1);
         x86::Gp ret_val_unbox_d_142 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_unbox_d_142, &unbox_d, FuncSignature::build<uint64_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_d_142), ::asmjit::imm(unbox_d), FuncSignature::build<uint64_t, uint32_t, uint64_t>());
         InvokeNode* call_unbox_d_143;
         auto unbox_d_143_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs2);
         x86::Gp ret_val_unbox_d_143 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_unbox_d_143, &unbox_d, FuncSignature::build<uint64_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_d_143), ::asmjit::imm(unbox_d), FuncSignature::build<uint64_t, uint32_t, uint64_t>());
         InvokeNode* call_get_rm_144;
         x86::Gp ret_val_get_rm_144 = get_reg_Gp(cc, 8, false);
-        cc.invoke(&call_get_rm_144, (uintptr_t)&vm_impl::_get_rm, FuncSignature::build<uint8_t, uintptr_t, uint8_t>());
+        cc.invoke(::asmjit::Out(call_get_rm_144), (uintptr_t)&vm_impl::_get_rm, FuncSignature::build<uint8_t, uintptr_t, uint8_t>());
         InvokeNode* call_fdiv_d_141;
         auto fdiv_d_141_arg0 = ret_val_unbox_d_142;
         auto fdiv_d_141_arg1 = ret_val_unbox_d_143;
         auto fdiv_d_141_arg2 = ret_val_get_rm_144;
         x86::Gp ret_val_fdiv_d_141 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_fdiv_d_141, &fdiv_d, FuncSignature::build<uint64_t, uint64_t, uint64_t, uint8_t>());
+        cc.invoke(::asmjit::Out(call_fdiv_d_141), ::asmjit::imm(fdiv_d), FuncSignature::build<uint64_t, uint64_t, uint64_t, uint8_t>());
         InvokeNode* call_NaNBox64_140;
         auto NaNBox64_140_arg0 = ret_val_fdiv_d_141;
         x86::Gp ret_val_NaNBox64_140 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_NaNBox64_140, (uintptr_t)&vm_impl::_NaNBox64, FuncSignature::build<uint64_t, uintptr_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_NaNBox64_140), (uintptr_t)&vm_impl::_NaNBox64, FuncSignature::build<uint64_t, uintptr_t, uint64_t>());
         mov(cc, get_ptr_for(jh, traits::F0+ rd),
               ret_val_NaNBox64_140);
         setArg(call_unbox_d_142, 0, static_cast<uint32_t>(traits::FLEN));
@@ -8116,7 +8116,7 @@ private:
         setRet(call_NaNBox64_140, 0, ret_val_NaNBox64_140);
         InvokeNode* call_fget_flags_145;
         x86::Gp ret_val_fget_flags_145 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_fget_flags_145, &fget_flags, FuncSignature::build<uint32_t>());
+        cc.invoke(::asmjit::Out(call_fget_flags_145), ::asmjit::imm(fget_flags), FuncSignature::build<uint32_t>());
         auto flags = ret_val_fget_flags_145;
         setRet(call_fget_flags_145, 0, ret_val_fget_flags_145);
         mov(cc, load_reg_from_mem(jh, traits::FCSR), gen_operation(cc, bor, (gen_operation(cc, band, load_reg_from_mem(jh, traits::FCSR), ~ static_cast<uint32_t>(traits::FFLAG_MASK))), (gen_operation(cc, band, flags, static_cast<uint32_t>(traits::FFLAG_MASK)))));
@@ -8142,10 +8142,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -8162,20 +8162,20 @@ private:
         InvokeNode* call_unbox_d_148;
         auto unbox_d_148_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs1);
         x86::Gp ret_val_unbox_d_148 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_unbox_d_148, &unbox_d, FuncSignature::build<uint64_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_d_148), ::asmjit::imm(unbox_d), FuncSignature::build<uint64_t, uint32_t, uint64_t>());
         InvokeNode* call_unbox_d_149;
         auto unbox_d_149_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs2);
         x86::Gp ret_val_unbox_d_149 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_unbox_d_149, &unbox_d, FuncSignature::build<uint64_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_d_149), ::asmjit::imm(unbox_d), FuncSignature::build<uint64_t, uint32_t, uint64_t>());
         InvokeNode* call_fsel_d_147;
         auto fsel_d_147_arg0 = ret_val_unbox_d_148;
         auto fsel_d_147_arg1 = ret_val_unbox_d_149;
         x86::Gp ret_val_fsel_d_147 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_fsel_d_147, &fsel_d, FuncSignature::build<uint64_t, uint64_t, uint64_t, uint32_t>());
+        cc.invoke(::asmjit::Out(call_fsel_d_147), ::asmjit::imm(fsel_d), FuncSignature::build<uint64_t, uint64_t, uint64_t, uint32_t>());
         InvokeNode* call_NaNBox64_146;
         auto NaNBox64_146_arg0 = ret_val_fsel_d_147;
         x86::Gp ret_val_NaNBox64_146 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_NaNBox64_146, (uintptr_t)&vm_impl::_NaNBox64, FuncSignature::build<uint64_t, uintptr_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_NaNBox64_146), (uintptr_t)&vm_impl::_NaNBox64, FuncSignature::build<uint64_t, uintptr_t, uint64_t>());
         mov(cc, get_ptr_for(jh, traits::F0+ rd),
               ret_val_NaNBox64_146);
         setArg(call_unbox_d_148, 0, static_cast<uint32_t>(traits::FLEN));
@@ -8193,7 +8193,7 @@ private:
         setRet(call_NaNBox64_146, 0, ret_val_NaNBox64_146);
         InvokeNode* call_fget_flags_150;
         x86::Gp ret_val_fget_flags_150 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_fget_flags_150, &fget_flags, FuncSignature::build<uint32_t>());
+        cc.invoke(::asmjit::Out(call_fget_flags_150), ::asmjit::imm(fget_flags), FuncSignature::build<uint32_t>());
         auto flags = ret_val_fget_flags_150;
         setRet(call_fget_flags_150, 0, ret_val_fget_flags_150);
         mov(cc, load_reg_from_mem(jh, traits::FCSR), gen_operation(cc, bor, (gen_operation(cc, band, load_reg_from_mem(jh, traits::FCSR), ~ static_cast<uint32_t>(traits::FFLAG_MASK))), (gen_operation(cc, band, flags, static_cast<uint32_t>(traits::FFLAG_MASK)))));
@@ -8219,10 +8219,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -8239,20 +8239,20 @@ private:
         InvokeNode* call_unbox_d_153;
         auto unbox_d_153_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs1);
         x86::Gp ret_val_unbox_d_153 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_unbox_d_153, &unbox_d, FuncSignature::build<uint64_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_d_153), ::asmjit::imm(unbox_d), FuncSignature::build<uint64_t, uint32_t, uint64_t>());
         InvokeNode* call_unbox_d_154;
         auto unbox_d_154_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs2);
         x86::Gp ret_val_unbox_d_154 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_unbox_d_154, &unbox_d, FuncSignature::build<uint64_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_d_154), ::asmjit::imm(unbox_d), FuncSignature::build<uint64_t, uint32_t, uint64_t>());
         InvokeNode* call_fsel_d_152;
         auto fsel_d_152_arg0 = ret_val_unbox_d_153;
         auto fsel_d_152_arg1 = ret_val_unbox_d_154;
         x86::Gp ret_val_fsel_d_152 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_fsel_d_152, &fsel_d, FuncSignature::build<uint64_t, uint64_t, uint64_t, uint32_t>());
+        cc.invoke(::asmjit::Out(call_fsel_d_152), ::asmjit::imm(fsel_d), FuncSignature::build<uint64_t, uint64_t, uint64_t, uint32_t>());
         InvokeNode* call_NaNBox64_151;
         auto NaNBox64_151_arg0 = ret_val_fsel_d_152;
         x86::Gp ret_val_NaNBox64_151 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_NaNBox64_151, (uintptr_t)&vm_impl::_NaNBox64, FuncSignature::build<uint64_t, uintptr_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_NaNBox64_151), (uintptr_t)&vm_impl::_NaNBox64, FuncSignature::build<uint64_t, uintptr_t, uint64_t>());
         mov(cc, get_ptr_for(jh, traits::F0+ rd),
               ret_val_NaNBox64_151);
         setArg(call_unbox_d_153, 0, static_cast<uint32_t>(traits::FLEN));
@@ -8270,7 +8270,7 @@ private:
         setRet(call_NaNBox64_151, 0, ret_val_NaNBox64_151);
         InvokeNode* call_fget_flags_155;
         x86::Gp ret_val_fget_flags_155 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_fget_flags_155, &fget_flags, FuncSignature::build<uint32_t>());
+        cc.invoke(::asmjit::Out(call_fget_flags_155), ::asmjit::imm(fget_flags), FuncSignature::build<uint32_t>());
         auto flags = ret_val_fget_flags_155;
         setRet(call_fget_flags_155, 0, ret_val_fget_flags_155);
         mov(cc, load_reg_from_mem(jh, traits::FCSR), gen_operation(cc, bor, (gen_operation(cc, band, load_reg_from_mem(jh, traits::FCSR), ~ static_cast<uint32_t>(traits::FFLAG_MASK))), (gen_operation(cc, band, flags, static_cast<uint32_t>(traits::FFLAG_MASK)))));
@@ -8296,10 +8296,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -8316,19 +8316,19 @@ private:
         InvokeNode* call_unbox_d_158;
         auto unbox_d_158_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs1);
         x86::Gp ret_val_unbox_d_158 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_unbox_d_158, &unbox_d, FuncSignature::build<uint64_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_d_158), ::asmjit::imm(unbox_d), FuncSignature::build<uint64_t, uint32_t, uint64_t>());
         InvokeNode* call_get_rm_159;
         x86::Gp ret_val_get_rm_159 = get_reg_Gp(cc, 8, false);
-        cc.invoke(&call_get_rm_159, (uintptr_t)&vm_impl::_get_rm, FuncSignature::build<uint8_t, uintptr_t, uint8_t>());
+        cc.invoke(::asmjit::Out(call_get_rm_159), (uintptr_t)&vm_impl::_get_rm, FuncSignature::build<uint8_t, uintptr_t, uint8_t>());
         InvokeNode* call_fsqrt_d_157;
         auto fsqrt_d_157_arg0 = ret_val_unbox_d_158;
         auto fsqrt_d_157_arg1 = ret_val_get_rm_159;
         x86::Gp ret_val_fsqrt_d_157 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_fsqrt_d_157, &fsqrt_d, FuncSignature::build<uint64_t, uint64_t, uint8_t>());
+        cc.invoke(::asmjit::Out(call_fsqrt_d_157), ::asmjit::imm(fsqrt_d), FuncSignature::build<uint64_t, uint64_t, uint8_t>());
         InvokeNode* call_NaNBox64_156;
         auto NaNBox64_156_arg0 = ret_val_fsqrt_d_157;
         x86::Gp ret_val_NaNBox64_156 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_NaNBox64_156, (uintptr_t)&vm_impl::_NaNBox64, FuncSignature::build<uint64_t, uintptr_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_NaNBox64_156), (uintptr_t)&vm_impl::_NaNBox64, FuncSignature::build<uint64_t, uintptr_t, uint64_t>());
         mov(cc, get_ptr_for(jh, traits::F0+ rd),
               ret_val_NaNBox64_156);
         setArg(call_unbox_d_158, 0, static_cast<uint32_t>(traits::FLEN));
@@ -8345,7 +8345,7 @@ private:
         setRet(call_NaNBox64_156, 0, ret_val_NaNBox64_156);
         InvokeNode* call_fget_flags_160;
         x86::Gp ret_val_fget_flags_160 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_fget_flags_160, &fget_flags, FuncSignature::build<uint32_t>());
+        cc.invoke(::asmjit::Out(call_fget_flags_160), ::asmjit::imm(fget_flags), FuncSignature::build<uint32_t>());
         auto flags = ret_val_fget_flags_160;
         setRet(call_fget_flags_160, 0, ret_val_fget_flags_160);
         mov(cc, load_reg_from_mem(jh, traits::FCSR), gen_operation(cc, bor, (gen_operation(cc, band, load_reg_from_mem(jh, traits::FCSR), ~ static_cast<uint32_t>(traits::FFLAG_MASK))), (gen_operation(cc, band, flags, static_cast<uint32_t>(traits::FFLAG_MASK)))));
@@ -8373,10 +8373,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -8393,29 +8393,29 @@ private:
         InvokeNode* call_unbox_d_163;
         auto unbox_d_163_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs1);
         x86::Gp ret_val_unbox_d_163 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_unbox_d_163, &unbox_d, FuncSignature::build<uint64_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_d_163), ::asmjit::imm(unbox_d), FuncSignature::build<uint64_t, uint32_t, uint64_t>());
         InvokeNode* call_unbox_d_164;
         auto unbox_d_164_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs2);
         x86::Gp ret_val_unbox_d_164 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_unbox_d_164, &unbox_d, FuncSignature::build<uint64_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_d_164), ::asmjit::imm(unbox_d), FuncSignature::build<uint64_t, uint32_t, uint64_t>());
         InvokeNode* call_unbox_d_165;
         auto unbox_d_165_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs3);
         x86::Gp ret_val_unbox_d_165 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_unbox_d_165, &unbox_d, FuncSignature::build<uint64_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_d_165), ::asmjit::imm(unbox_d), FuncSignature::build<uint64_t, uint32_t, uint64_t>());
         InvokeNode* call_get_rm_166;
         x86::Gp ret_val_get_rm_166 = get_reg_Gp(cc, 8, false);
-        cc.invoke(&call_get_rm_166, (uintptr_t)&vm_impl::_get_rm, FuncSignature::build<uint8_t, uintptr_t, uint8_t>());
+        cc.invoke(::asmjit::Out(call_get_rm_166), (uintptr_t)&vm_impl::_get_rm, FuncSignature::build<uint8_t, uintptr_t, uint8_t>());
         InvokeNode* call_fmadd_d_162;
         auto fmadd_d_162_arg0 = ret_val_unbox_d_163;
         auto fmadd_d_162_arg1 = ret_val_unbox_d_164;
         auto fmadd_d_162_arg2 = ret_val_unbox_d_165;
         auto fmadd_d_162_arg4 = ret_val_get_rm_166;
         x86::Gp ret_val_fmadd_d_162 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_fmadd_d_162, &fmadd_d, FuncSignature::build<uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint8_t>());
+        cc.invoke(::asmjit::Out(call_fmadd_d_162), ::asmjit::imm(fmadd_d), FuncSignature::build<uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint8_t>());
         InvokeNode* call_NaNBox64_161;
         auto NaNBox64_161_arg0 = ret_val_fmadd_d_162;
         x86::Gp ret_val_NaNBox64_161 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_NaNBox64_161, (uintptr_t)&vm_impl::_NaNBox64, FuncSignature::build<uint64_t, uintptr_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_NaNBox64_161), (uintptr_t)&vm_impl::_NaNBox64, FuncSignature::build<uint64_t, uintptr_t, uint64_t>());
         mov(cc, get_ptr_for(jh, traits::F0+ rd),
               ret_val_NaNBox64_161);
         setArg(call_unbox_d_163, 0, static_cast<uint32_t>(traits::FLEN));
@@ -8441,7 +8441,7 @@ private:
         setRet(call_NaNBox64_161, 0, ret_val_NaNBox64_161);
         InvokeNode* call_fget_flags_167;
         x86::Gp ret_val_fget_flags_167 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_fget_flags_167, &fget_flags, FuncSignature::build<uint32_t>());
+        cc.invoke(::asmjit::Out(call_fget_flags_167), ::asmjit::imm(fget_flags), FuncSignature::build<uint32_t>());
         auto flags = ret_val_fget_flags_167;
         setRet(call_fget_flags_167, 0, ret_val_fget_flags_167);
         mov(cc, load_reg_from_mem(jh, traits::FCSR), gen_operation(cc, bor, (gen_operation(cc, band, load_reg_from_mem(jh, traits::FCSR), ~ static_cast<uint32_t>(traits::FFLAG_MASK))), (gen_operation(cc, band, flags, static_cast<uint32_t>(traits::FFLAG_MASK)))));
@@ -8469,10 +8469,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -8489,29 +8489,29 @@ private:
         InvokeNode* call_unbox_d_170;
         auto unbox_d_170_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs1);
         x86::Gp ret_val_unbox_d_170 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_unbox_d_170, &unbox_d, FuncSignature::build<uint64_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_d_170), ::asmjit::imm(unbox_d), FuncSignature::build<uint64_t, uint32_t, uint64_t>());
         InvokeNode* call_unbox_d_171;
         auto unbox_d_171_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs2);
         x86::Gp ret_val_unbox_d_171 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_unbox_d_171, &unbox_d, FuncSignature::build<uint64_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_d_171), ::asmjit::imm(unbox_d), FuncSignature::build<uint64_t, uint32_t, uint64_t>());
         InvokeNode* call_unbox_d_172;
         auto unbox_d_172_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs3);
         x86::Gp ret_val_unbox_d_172 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_unbox_d_172, &unbox_d, FuncSignature::build<uint64_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_d_172), ::asmjit::imm(unbox_d), FuncSignature::build<uint64_t, uint32_t, uint64_t>());
         InvokeNode* call_get_rm_173;
         x86::Gp ret_val_get_rm_173 = get_reg_Gp(cc, 8, false);
-        cc.invoke(&call_get_rm_173, (uintptr_t)&vm_impl::_get_rm, FuncSignature::build<uint8_t, uintptr_t, uint8_t>());
+        cc.invoke(::asmjit::Out(call_get_rm_173), (uintptr_t)&vm_impl::_get_rm, FuncSignature::build<uint8_t, uintptr_t, uint8_t>());
         InvokeNode* call_fmadd_d_169;
         auto fmadd_d_169_arg0 = ret_val_unbox_d_170;
         auto fmadd_d_169_arg1 = ret_val_unbox_d_171;
         auto fmadd_d_169_arg2 = ret_val_unbox_d_172;
         auto fmadd_d_169_arg4 = ret_val_get_rm_173;
         x86::Gp ret_val_fmadd_d_169 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_fmadd_d_169, &fmadd_d, FuncSignature::build<uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint8_t>());
+        cc.invoke(::asmjit::Out(call_fmadd_d_169), ::asmjit::imm(fmadd_d), FuncSignature::build<uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint8_t>());
         InvokeNode* call_NaNBox64_168;
         auto NaNBox64_168_arg0 = ret_val_fmadd_d_169;
         x86::Gp ret_val_NaNBox64_168 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_NaNBox64_168, (uintptr_t)&vm_impl::_NaNBox64, FuncSignature::build<uint64_t, uintptr_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_NaNBox64_168), (uintptr_t)&vm_impl::_NaNBox64, FuncSignature::build<uint64_t, uintptr_t, uint64_t>());
         mov(cc, get_ptr_for(jh, traits::F0+ rd),
               ret_val_NaNBox64_168);
         setArg(call_unbox_d_170, 0, static_cast<uint32_t>(traits::FLEN));
@@ -8537,7 +8537,7 @@ private:
         setRet(call_NaNBox64_168, 0, ret_val_NaNBox64_168);
         InvokeNode* call_fget_flags_174;
         x86::Gp ret_val_fget_flags_174 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_fget_flags_174, &fget_flags, FuncSignature::build<uint32_t>());
+        cc.invoke(::asmjit::Out(call_fget_flags_174), ::asmjit::imm(fget_flags), FuncSignature::build<uint32_t>());
         auto flags = ret_val_fget_flags_174;
         setRet(call_fget_flags_174, 0, ret_val_fget_flags_174);
         mov(cc, load_reg_from_mem(jh, traits::FCSR), gen_operation(cc, bor, (gen_operation(cc, band, load_reg_from_mem(jh, traits::FCSR), ~ static_cast<uint32_t>(traits::FFLAG_MASK))), (gen_operation(cc, band, flags, static_cast<uint32_t>(traits::FFLAG_MASK)))));
@@ -8565,10 +8565,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -8585,29 +8585,29 @@ private:
         InvokeNode* call_unbox_d_177;
         auto unbox_d_177_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs1);
         x86::Gp ret_val_unbox_d_177 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_unbox_d_177, &unbox_d, FuncSignature::build<uint64_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_d_177), ::asmjit::imm(unbox_d), FuncSignature::build<uint64_t, uint32_t, uint64_t>());
         InvokeNode* call_unbox_d_178;
         auto unbox_d_178_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs2);
         x86::Gp ret_val_unbox_d_178 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_unbox_d_178, &unbox_d, FuncSignature::build<uint64_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_d_178), ::asmjit::imm(unbox_d), FuncSignature::build<uint64_t, uint32_t, uint64_t>());
         InvokeNode* call_unbox_d_179;
         auto unbox_d_179_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs3);
         x86::Gp ret_val_unbox_d_179 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_unbox_d_179, &unbox_d, FuncSignature::build<uint64_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_d_179), ::asmjit::imm(unbox_d), FuncSignature::build<uint64_t, uint32_t, uint64_t>());
         InvokeNode* call_get_rm_180;
         x86::Gp ret_val_get_rm_180 = get_reg_Gp(cc, 8, false);
-        cc.invoke(&call_get_rm_180, (uintptr_t)&vm_impl::_get_rm, FuncSignature::build<uint8_t, uintptr_t, uint8_t>());
+        cc.invoke(::asmjit::Out(call_get_rm_180), (uintptr_t)&vm_impl::_get_rm, FuncSignature::build<uint8_t, uintptr_t, uint8_t>());
         InvokeNode* call_fmadd_d_176;
         auto fmadd_d_176_arg0 = ret_val_unbox_d_177;
         auto fmadd_d_176_arg1 = ret_val_unbox_d_178;
         auto fmadd_d_176_arg2 = ret_val_unbox_d_179;
         auto fmadd_d_176_arg4 = ret_val_get_rm_180;
         x86::Gp ret_val_fmadd_d_176 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_fmadd_d_176, &fmadd_d, FuncSignature::build<uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint8_t>());
+        cc.invoke(::asmjit::Out(call_fmadd_d_176), ::asmjit::imm(fmadd_d), FuncSignature::build<uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint8_t>());
         InvokeNode* call_NaNBox64_175;
         auto NaNBox64_175_arg0 = ret_val_fmadd_d_176;
         x86::Gp ret_val_NaNBox64_175 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_NaNBox64_175, (uintptr_t)&vm_impl::_NaNBox64, FuncSignature::build<uint64_t, uintptr_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_NaNBox64_175), (uintptr_t)&vm_impl::_NaNBox64, FuncSignature::build<uint64_t, uintptr_t, uint64_t>());
         mov(cc, get_ptr_for(jh, traits::F0+ rd),
               ret_val_NaNBox64_175);
         setArg(call_unbox_d_177, 0, static_cast<uint32_t>(traits::FLEN));
@@ -8633,7 +8633,7 @@ private:
         setRet(call_NaNBox64_175, 0, ret_val_NaNBox64_175);
         InvokeNode* call_fget_flags_181;
         x86::Gp ret_val_fget_flags_181 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_fget_flags_181, &fget_flags, FuncSignature::build<uint32_t>());
+        cc.invoke(::asmjit::Out(call_fget_flags_181), ::asmjit::imm(fget_flags), FuncSignature::build<uint32_t>());
         auto flags = ret_val_fget_flags_181;
         setRet(call_fget_flags_181, 0, ret_val_fget_flags_181);
         mov(cc, load_reg_from_mem(jh, traits::FCSR), gen_operation(cc, bor, (gen_operation(cc, band, load_reg_from_mem(jh, traits::FCSR), ~ static_cast<uint32_t>(traits::FFLAG_MASK))), (gen_operation(cc, band, flags, static_cast<uint32_t>(traits::FFLAG_MASK)))));
@@ -8661,10 +8661,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -8681,29 +8681,29 @@ private:
         InvokeNode* call_unbox_d_184;
         auto unbox_d_184_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs1);
         x86::Gp ret_val_unbox_d_184 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_unbox_d_184, &unbox_d, FuncSignature::build<uint64_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_d_184), ::asmjit::imm(unbox_d), FuncSignature::build<uint64_t, uint32_t, uint64_t>());
         InvokeNode* call_unbox_d_185;
         auto unbox_d_185_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs2);
         x86::Gp ret_val_unbox_d_185 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_unbox_d_185, &unbox_d, FuncSignature::build<uint64_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_d_185), ::asmjit::imm(unbox_d), FuncSignature::build<uint64_t, uint32_t, uint64_t>());
         InvokeNode* call_unbox_d_186;
         auto unbox_d_186_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs3);
         x86::Gp ret_val_unbox_d_186 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_unbox_d_186, &unbox_d, FuncSignature::build<uint64_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_d_186), ::asmjit::imm(unbox_d), FuncSignature::build<uint64_t, uint32_t, uint64_t>());
         InvokeNode* call_get_rm_187;
         x86::Gp ret_val_get_rm_187 = get_reg_Gp(cc, 8, false);
-        cc.invoke(&call_get_rm_187, (uintptr_t)&vm_impl::_get_rm, FuncSignature::build<uint8_t, uintptr_t, uint8_t>());
+        cc.invoke(::asmjit::Out(call_get_rm_187), (uintptr_t)&vm_impl::_get_rm, FuncSignature::build<uint8_t, uintptr_t, uint8_t>());
         InvokeNode* call_fmadd_d_183;
         auto fmadd_d_183_arg0 = ret_val_unbox_d_184;
         auto fmadd_d_183_arg1 = ret_val_unbox_d_185;
         auto fmadd_d_183_arg2 = ret_val_unbox_d_186;
         auto fmadd_d_183_arg4 = ret_val_get_rm_187;
         x86::Gp ret_val_fmadd_d_183 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_fmadd_d_183, &fmadd_d, FuncSignature::build<uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint8_t>());
+        cc.invoke(::asmjit::Out(call_fmadd_d_183), ::asmjit::imm(fmadd_d), FuncSignature::build<uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint8_t>());
         InvokeNode* call_NaNBox64_182;
         auto NaNBox64_182_arg0 = ret_val_fmadd_d_183;
         x86::Gp ret_val_NaNBox64_182 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_NaNBox64_182, (uintptr_t)&vm_impl::_NaNBox64, FuncSignature::build<uint64_t, uintptr_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_NaNBox64_182), (uintptr_t)&vm_impl::_NaNBox64, FuncSignature::build<uint64_t, uintptr_t, uint64_t>());
         mov(cc, get_ptr_for(jh, traits::F0+ rd),
               ret_val_NaNBox64_182);
         setArg(call_unbox_d_184, 0, static_cast<uint32_t>(traits::FLEN));
@@ -8729,7 +8729,7 @@ private:
         setRet(call_NaNBox64_182, 0, ret_val_NaNBox64_182);
         InvokeNode* call_fget_flags_188;
         x86::Gp ret_val_fget_flags_188 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_fget_flags_188, &fget_flags, FuncSignature::build<uint32_t>());
+        cc.invoke(::asmjit::Out(call_fget_flags_188), ::asmjit::imm(fget_flags), FuncSignature::build<uint32_t>());
         auto flags = ret_val_fget_flags_188;
         setRet(call_fget_flags_188, 0, ret_val_fget_flags_188);
         mov(cc, load_reg_from_mem(jh, traits::FCSR), gen_operation(cc, bor, (gen_operation(cc, band, load_reg_from_mem(jh, traits::FCSR), ~ static_cast<uint32_t>(traits::FFLAG_MASK))), (gen_operation(cc, band, flags, static_cast<uint32_t>(traits::FFLAG_MASK)))));
@@ -8755,10 +8755,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -8779,15 +8779,15 @@ private:
             InvokeNode* call_unbox_d_190;
             auto unbox_d_190_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs1);
             x86::Gp ret_val_unbox_d_190 = get_reg_Gp(cc, 64, false);
-            cc.invoke(&call_unbox_d_190, &unbox_d, FuncSignature::build<uint64_t, uint32_t, uint64_t>());
+            cc.invoke(::asmjit::Out(call_unbox_d_190), ::asmjit::imm(unbox_d), FuncSignature::build<uint64_t, uint32_t, uint64_t>());
             InvokeNode* call_get_rm_191;
             x86::Gp ret_val_get_rm_191 = get_reg_Gp(cc, 8, false);
-            cc.invoke(&call_get_rm_191, (uintptr_t)&vm_impl::_get_rm, FuncSignature::build<uint8_t, uintptr_t, uint8_t>());
+            cc.invoke(::asmjit::Out(call_get_rm_191), (uintptr_t)&vm_impl::_get_rm, FuncSignature::build<uint8_t, uintptr_t, uint8_t>());
             InvokeNode* call_f64toi32_189;
             auto f64toi32_189_arg0 = ret_val_unbox_d_190;
             auto f64toi32_189_arg1 = ret_val_get_rm_191;
             x86::Gp ret_val_f64toi32_189 = get_reg_Gp(cc, 32, false);
-            cc.invoke(&call_f64toi32_189, &f64toi32, FuncSignature::build<uint32_t, uint64_t, uint8_t>());
+            cc.invoke(::asmjit::Out(call_f64toi32_189), ::asmjit::imm(f64toi32), FuncSignature::build<uint32_t, uint64_t, uint8_t>());
             auto res = gen_ext(cc, 
                 gen_ext(cc, 
                     ret_val_f64toi32_189, 32, false), 32, true);
@@ -8807,7 +8807,7 @@ private:
             }
             InvokeNode* call_fget_flags_192;
             x86::Gp ret_val_fget_flags_192 = get_reg_Gp(cc, 32, false);
-            cc.invoke(&call_fget_flags_192, &fget_flags, FuncSignature::build<uint32_t>());
+            cc.invoke(::asmjit::Out(call_fget_flags_192), ::asmjit::imm(fget_flags), FuncSignature::build<uint32_t>());
             auto flags = ret_val_fget_flags_192;
             setRet(call_fget_flags_192, 0, ret_val_fget_flags_192);
             mov(cc, load_reg_from_mem(jh, traits::FCSR), gen_operation(cc, bor, (gen_operation(cc, band, load_reg_from_mem(jh, traits::FCSR), ~ static_cast<uint32_t>(traits::FFLAG_MASK))), (gen_operation(cc, band, flags, static_cast<uint32_t>(traits::FFLAG_MASK)))));
@@ -8834,10 +8834,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -8858,15 +8858,15 @@ private:
             InvokeNode* call_unbox_d_194;
             auto unbox_d_194_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs1);
             x86::Gp ret_val_unbox_d_194 = get_reg_Gp(cc, 64, false);
-            cc.invoke(&call_unbox_d_194, &unbox_d, FuncSignature::build<uint64_t, uint32_t, uint64_t>());
+            cc.invoke(::asmjit::Out(call_unbox_d_194), ::asmjit::imm(unbox_d), FuncSignature::build<uint64_t, uint32_t, uint64_t>());
             InvokeNode* call_get_rm_195;
             x86::Gp ret_val_get_rm_195 = get_reg_Gp(cc, 8, false);
-            cc.invoke(&call_get_rm_195, (uintptr_t)&vm_impl::_get_rm, FuncSignature::build<uint8_t, uintptr_t, uint8_t>());
+            cc.invoke(::asmjit::Out(call_get_rm_195), (uintptr_t)&vm_impl::_get_rm, FuncSignature::build<uint8_t, uintptr_t, uint8_t>());
             InvokeNode* call_f64toui32_193;
             auto f64toui32_193_arg0 = ret_val_unbox_d_194;
             auto f64toui32_193_arg1 = ret_val_get_rm_195;
             x86::Gp ret_val_f64toui32_193 = get_reg_Gp(cc, 32, false);
-            cc.invoke(&call_f64toui32_193, &f64toui32, FuncSignature::build<uint32_t, uint64_t, uint8_t>());
+            cc.invoke(::asmjit::Out(call_f64toui32_193), ::asmjit::imm(f64toui32), FuncSignature::build<uint32_t, uint64_t, uint8_t>());
             auto res = gen_ext(cc, 
                 gen_ext(cc, 
                     ret_val_f64toui32_193, 32, false), 32, true);
@@ -8886,7 +8886,7 @@ private:
             }
             InvokeNode* call_fget_flags_196;
             x86::Gp ret_val_fget_flags_196 = get_reg_Gp(cc, 32, false);
-            cc.invoke(&call_fget_flags_196, &fget_flags, FuncSignature::build<uint32_t>());
+            cc.invoke(::asmjit::Out(call_fget_flags_196), ::asmjit::imm(fget_flags), FuncSignature::build<uint32_t>());
             auto flags = ret_val_fget_flags_196;
             setRet(call_fget_flags_196, 0, ret_val_fget_flags_196);
             mov(cc, load_reg_from_mem(jh, traits::FCSR), gen_operation(cc, bor, (gen_operation(cc, band, load_reg_from_mem(jh, traits::FCSR), ~ static_cast<uint32_t>(traits::FFLAG_MASK))), (gen_operation(cc, band, flags, static_cast<uint32_t>(traits::FFLAG_MASK)))));
@@ -8913,10 +8913,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -8936,17 +8936,17 @@ private:
         else {
             InvokeNode* call_get_rm_199;
             x86::Gp ret_val_get_rm_199 = get_reg_Gp(cc, 8, false);
-            cc.invoke(&call_get_rm_199, (uintptr_t)&vm_impl::_get_rm, FuncSignature::build<uint8_t, uintptr_t, uint8_t>());
+            cc.invoke(::asmjit::Out(call_get_rm_199), (uintptr_t)&vm_impl::_get_rm, FuncSignature::build<uint8_t, uintptr_t, uint8_t>());
             InvokeNode* call_i32tof64_198;
             auto i32tof64_198_arg0 = gen_ext(cc, 
                 load_reg_from_mem_Gp(jh, traits::X0 + rs1), 32, false);
             auto i32tof64_198_arg1 = ret_val_get_rm_199;
             x86::Gp ret_val_i32tof64_198 = get_reg_Gp(cc, 64, false);
-            cc.invoke(&call_i32tof64_198, &i32tof64, FuncSignature::build<uint64_t, uint32_t, uint8_t>());
+            cc.invoke(::asmjit::Out(call_i32tof64_198), ::asmjit::imm(i32tof64), FuncSignature::build<uint64_t, uint32_t, uint8_t>());
             InvokeNode* call_NaNBox64_197;
             auto NaNBox64_197_arg0 = ret_val_i32tof64_198;
             x86::Gp ret_val_NaNBox64_197 = get_reg_Gp(cc, 64, false);
-            cc.invoke(&call_NaNBox64_197, (uintptr_t)&vm_impl::_NaNBox64, FuncSignature::build<uint64_t, uintptr_t, uint64_t>());
+            cc.invoke(::asmjit::Out(call_NaNBox64_197), (uintptr_t)&vm_impl::_NaNBox64, FuncSignature::build<uint64_t, uintptr_t, uint64_t>());
             mov(cc, get_ptr_for(jh, traits::F0+ rd),
                   ret_val_NaNBox64_197);
             setArg(call_get_rm_199, 0, reinterpret_cast<uintptr_t>(this));
@@ -8960,7 +8960,7 @@ private:
             setRet(call_NaNBox64_197, 0, ret_val_NaNBox64_197);
             InvokeNode* call_fget_flags_200;
             x86::Gp ret_val_fget_flags_200 = get_reg_Gp(cc, 32, false);
-            cc.invoke(&call_fget_flags_200, &fget_flags, FuncSignature::build<uint32_t>());
+            cc.invoke(::asmjit::Out(call_fget_flags_200), ::asmjit::imm(fget_flags), FuncSignature::build<uint32_t>());
             auto flags = ret_val_fget_flags_200;
             setRet(call_fget_flags_200, 0, ret_val_fget_flags_200);
             mov(cc, load_reg_from_mem(jh, traits::FCSR), gen_operation(cc, bor, (gen_operation(cc, band, load_reg_from_mem(jh, traits::FCSR), ~ static_cast<uint32_t>(traits::FFLAG_MASK))), (gen_operation(cc, band, flags, static_cast<uint32_t>(traits::FFLAG_MASK)))));
@@ -8987,10 +8987,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -9010,17 +9010,17 @@ private:
         else {
             InvokeNode* call_get_rm_203;
             x86::Gp ret_val_get_rm_203 = get_reg_Gp(cc, 8, false);
-            cc.invoke(&call_get_rm_203, (uintptr_t)&vm_impl::_get_rm, FuncSignature::build<uint8_t, uintptr_t, uint8_t>());
+            cc.invoke(::asmjit::Out(call_get_rm_203), (uintptr_t)&vm_impl::_get_rm, FuncSignature::build<uint8_t, uintptr_t, uint8_t>());
             InvokeNode* call_ui32tof64_202;
             auto ui32tof64_202_arg0 = gen_ext(cc, 
                 load_reg_from_mem_Gp(jh, traits::X0 + rs1), 32, false);
             auto ui32tof64_202_arg1 = ret_val_get_rm_203;
             x86::Gp ret_val_ui32tof64_202 = get_reg_Gp(cc, 64, false);
-            cc.invoke(&call_ui32tof64_202, &ui32tof64, FuncSignature::build<uint64_t, uint32_t, uint8_t>());
+            cc.invoke(::asmjit::Out(call_ui32tof64_202), ::asmjit::imm(ui32tof64), FuncSignature::build<uint64_t, uint32_t, uint8_t>());
             InvokeNode* call_NaNBox64_201;
             auto NaNBox64_201_arg0 = ret_val_ui32tof64_202;
             x86::Gp ret_val_NaNBox64_201 = get_reg_Gp(cc, 64, false);
-            cc.invoke(&call_NaNBox64_201, (uintptr_t)&vm_impl::_NaNBox64, FuncSignature::build<uint64_t, uintptr_t, uint64_t>());
+            cc.invoke(::asmjit::Out(call_NaNBox64_201), (uintptr_t)&vm_impl::_NaNBox64, FuncSignature::build<uint64_t, uintptr_t, uint64_t>());
             mov(cc, get_ptr_for(jh, traits::F0+ rd),
                   ret_val_NaNBox64_201);
             setArg(call_get_rm_203, 0, reinterpret_cast<uintptr_t>(this));
@@ -9034,7 +9034,7 @@ private:
             setRet(call_NaNBox64_201, 0, ret_val_NaNBox64_201);
             InvokeNode* call_fget_flags_204;
             x86::Gp ret_val_fget_flags_204 = get_reg_Gp(cc, 32, false);
-            cc.invoke(&call_fget_flags_204, &fget_flags, FuncSignature::build<uint32_t>());
+            cc.invoke(::asmjit::Out(call_fget_flags_204), ::asmjit::imm(fget_flags), FuncSignature::build<uint32_t>());
             auto flags = ret_val_fget_flags_204;
             setRet(call_fget_flags_204, 0, ret_val_fget_flags_204);
             mov(cc, load_reg_from_mem(jh, traits::FCSR), gen_operation(cc, bor, (gen_operation(cc, band, load_reg_from_mem(jh, traits::FCSR), ~ static_cast<uint32_t>(traits::FFLAG_MASK))), (gen_operation(cc, band, flags, static_cast<uint32_t>(traits::FFLAG_MASK)))));
@@ -9061,10 +9061,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -9081,19 +9081,19 @@ private:
         InvokeNode* call_unbox_d_207;
         auto unbox_d_207_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs1);
         x86::Gp ret_val_unbox_d_207 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_unbox_d_207, &unbox_d, FuncSignature::build<uint64_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_d_207), ::asmjit::imm(unbox_d), FuncSignature::build<uint64_t, uint32_t, uint64_t>());
         InvokeNode* call_get_rm_208;
         x86::Gp ret_val_get_rm_208 = get_reg_Gp(cc, 8, false);
-        cc.invoke(&call_get_rm_208, (uintptr_t)&vm_impl::_get_rm, FuncSignature::build<uint8_t, uintptr_t, uint8_t>());
+        cc.invoke(::asmjit::Out(call_get_rm_208), (uintptr_t)&vm_impl::_get_rm, FuncSignature::build<uint8_t, uintptr_t, uint8_t>());
         InvokeNode* call_f64tof32_206;
         auto f64tof32_206_arg0 = ret_val_unbox_d_207;
         auto f64tof32_206_arg1 = ret_val_get_rm_208;
         x86::Gp ret_val_f64tof32_206 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_f64tof32_206, &f64tof32, FuncSignature::build<uint32_t, uint64_t, uint8_t>());
+        cc.invoke(::asmjit::Out(call_f64tof32_206), ::asmjit::imm(f64tof32), FuncSignature::build<uint32_t, uint64_t, uint8_t>());
         InvokeNode* call_NaNBox32_205;
         auto NaNBox32_205_arg0 = ret_val_f64tof32_206;
         x86::Gp ret_val_NaNBox32_205 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_NaNBox32_205, (uintptr_t)&vm_impl::_NaNBox32, FuncSignature::build<uint64_t, uintptr_t, uint32_t>());
+        cc.invoke(::asmjit::Out(call_NaNBox32_205), (uintptr_t)&vm_impl::_NaNBox32, FuncSignature::build<uint64_t, uintptr_t, uint32_t>());
         mov(cc, get_ptr_for(jh, traits::F0+ rd),
               ret_val_NaNBox32_205);
         setArg(call_unbox_d_207, 0, static_cast<uint32_t>(traits::FLEN));
@@ -9110,7 +9110,7 @@ private:
         setRet(call_NaNBox32_205, 0, ret_val_NaNBox32_205);
         InvokeNode* call_fget_flags_209;
         x86::Gp ret_val_fget_flags_209 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_fget_flags_209, &fget_flags, FuncSignature::build<uint32_t>());
+        cc.invoke(::asmjit::Out(call_fget_flags_209), ::asmjit::imm(fget_flags), FuncSignature::build<uint32_t>());
         auto flags = ret_val_fget_flags_209;
         setRet(call_fget_flags_209, 0, ret_val_fget_flags_209);
         mov(cc, load_reg_from_mem(jh, traits::FCSR), gen_operation(cc, bor, (gen_operation(cc, band, load_reg_from_mem(jh, traits::FCSR), ~ static_cast<uint32_t>(traits::FFLAG_MASK))), (gen_operation(cc, band, flags, static_cast<uint32_t>(traits::FFLAG_MASK)))));
@@ -9136,10 +9136,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -9156,19 +9156,19 @@ private:
         InvokeNode* call_unbox_s_212;
         auto unbox_s_212_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs1);
         x86::Gp ret_val_unbox_s_212 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_unbox_s_212, &unbox_s, FuncSignature::build<uint32_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_s_212), ::asmjit::imm(unbox_s), FuncSignature::build<uint32_t, uint32_t, uint64_t>());
         InvokeNode* call_get_rm_213;
         x86::Gp ret_val_get_rm_213 = get_reg_Gp(cc, 8, false);
-        cc.invoke(&call_get_rm_213, (uintptr_t)&vm_impl::_get_rm, FuncSignature::build<uint8_t, uintptr_t, uint8_t>());
+        cc.invoke(::asmjit::Out(call_get_rm_213), (uintptr_t)&vm_impl::_get_rm, FuncSignature::build<uint8_t, uintptr_t, uint8_t>());
         InvokeNode* call_f32tof64_211;
         auto f32tof64_211_arg0 = ret_val_unbox_s_212;
         auto f32tof64_211_arg1 = ret_val_get_rm_213;
         x86::Gp ret_val_f32tof64_211 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_f32tof64_211, &f32tof64, FuncSignature::build<uint64_t, uint32_t, uint8_t>());
+        cc.invoke(::asmjit::Out(call_f32tof64_211), ::asmjit::imm(f32tof64), FuncSignature::build<uint64_t, uint32_t, uint8_t>());
         InvokeNode* call_NaNBox64_210;
         auto NaNBox64_210_arg0 = ret_val_f32tof64_211;
         x86::Gp ret_val_NaNBox64_210 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_NaNBox64_210, (uintptr_t)&vm_impl::_NaNBox64, FuncSignature::build<uint64_t, uintptr_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_NaNBox64_210), (uintptr_t)&vm_impl::_NaNBox64, FuncSignature::build<uint64_t, uintptr_t, uint64_t>());
         mov(cc, get_ptr_for(jh, traits::F0+ rd),
               ret_val_NaNBox64_210);
         setArg(call_unbox_s_212, 0, static_cast<uint32_t>(traits::FLEN));
@@ -9185,7 +9185,7 @@ private:
         setRet(call_NaNBox64_210, 0, ret_val_NaNBox64_210);
         InvokeNode* call_fget_flags_214;
         x86::Gp ret_val_fget_flags_214 = get_reg_Gp(cc, 32, false);
-        cc.invoke(&call_fget_flags_214, &fget_flags, FuncSignature::build<uint32_t>());
+        cc.invoke(::asmjit::Out(call_fget_flags_214), ::asmjit::imm(fget_flags), FuncSignature::build<uint32_t>());
         auto flags = ret_val_fget_flags_214;
         setRet(call_fget_flags_214, 0, ret_val_fget_flags_214);
         mov(cc, load_reg_from_mem(jh, traits::FCSR), gen_operation(cc, bor, (gen_operation(cc, band, load_reg_from_mem(jh, traits::FCSR), ~ static_cast<uint32_t>(traits::FFLAG_MASK))), (gen_operation(cc, band, flags, static_cast<uint32_t>(traits::FFLAG_MASK)))));
@@ -9211,10 +9211,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -9231,16 +9231,16 @@ private:
         InvokeNode* call_unbox_d_216;
         auto unbox_d_216_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs2);
         x86::Gp ret_val_unbox_d_216 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_unbox_d_216, &unbox_d, FuncSignature::build<uint64_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_d_216), ::asmjit::imm(unbox_d), FuncSignature::build<uint64_t, uint32_t, uint64_t>());
         InvokeNode* call_unbox_d_217;
         auto unbox_d_217_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs1);
         x86::Gp ret_val_unbox_d_217 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_unbox_d_217, &unbox_d, FuncSignature::build<uint64_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_d_217), ::asmjit::imm(unbox_d), FuncSignature::build<uint64_t, uint32_t, uint64_t>());
         InvokeNode* call_NaNBox64_215;
         auto NaNBox64_215_arg0 = gen_operation(cc, bor, gen_operation(cc, shl, gen_ext(cc, gen_slice(cc, ret_val_unbox_d_216, (uint64_t)(63), (uint64_t)(63-63+1)), 64, false), (uint64_t)63), 
                 gen_ext(cc, gen_slice(cc, ret_val_unbox_d_217, (uint64_t)(0), (uint64_t)(62-0+1)), 64, false));
         x86::Gp ret_val_NaNBox64_215 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_NaNBox64_215, (uintptr_t)&vm_impl::_NaNBox64, FuncSignature::build<uint64_t, uintptr_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_NaNBox64_215), (uintptr_t)&vm_impl::_NaNBox64, FuncSignature::build<uint64_t, uintptr_t, uint64_t>());
         mov(cc, get_ptr_for(jh, traits::F0+ rd),
               ret_val_NaNBox64_215);
         setArg(call_unbox_d_216, 0, static_cast<uint32_t>(traits::FLEN));
@@ -9274,10 +9274,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -9294,16 +9294,16 @@ private:
         InvokeNode* call_unbox_d_219;
         auto unbox_d_219_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs2);
         x86::Gp ret_val_unbox_d_219 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_unbox_d_219, &unbox_d, FuncSignature::build<uint64_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_d_219), ::asmjit::imm(unbox_d), FuncSignature::build<uint64_t, uint32_t, uint64_t>());
         InvokeNode* call_unbox_d_220;
         auto unbox_d_220_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs1);
         x86::Gp ret_val_unbox_d_220 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_unbox_d_220, &unbox_d, FuncSignature::build<uint64_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_d_220), ::asmjit::imm(unbox_d), FuncSignature::build<uint64_t, uint32_t, uint64_t>());
         InvokeNode* call_NaNBox64_218;
         auto NaNBox64_218_arg0 = gen_operation(cc, bor, gen_operation(cc, shl, gen_ext(cc, gen_operation( cc, band, gen_operation(cc, bnot, gen_slice(cc, ret_val_unbox_d_219, (uint64_t)(63), (uint64_t)(63-63+1))), (uint8_t)((1ULL<<1)-1)), 64, false), (uint64_t)63), 
                 gen_ext(cc, gen_slice(cc, ret_val_unbox_d_220, (uint64_t)(0), (uint64_t)(62-0+1)), 64, false));
         x86::Gp ret_val_NaNBox64_218 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_NaNBox64_218, (uintptr_t)&vm_impl::_NaNBox64, FuncSignature::build<uint64_t, uintptr_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_NaNBox64_218), (uintptr_t)&vm_impl::_NaNBox64, FuncSignature::build<uint64_t, uintptr_t, uint64_t>());
         mov(cc, get_ptr_for(jh, traits::F0+ rd),
               ret_val_NaNBox64_218);
         setArg(call_unbox_d_219, 0, static_cast<uint32_t>(traits::FLEN));
@@ -9337,10 +9337,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -9357,15 +9357,15 @@ private:
         InvokeNode* call_unbox_d_222;
         auto unbox_d_222_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs2);
         x86::Gp ret_val_unbox_d_222 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_unbox_d_222, &unbox_d, FuncSignature::build<uint64_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_d_222), ::asmjit::imm(unbox_d), FuncSignature::build<uint64_t, uint32_t, uint64_t>());
         InvokeNode* call_unbox_d_223;
         auto unbox_d_223_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs1);
         x86::Gp ret_val_unbox_d_223 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_unbox_d_223, &unbox_d, FuncSignature::build<uint64_t, uint32_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_unbox_d_223), ::asmjit::imm(unbox_d), FuncSignature::build<uint64_t, uint32_t, uint64_t>());
         InvokeNode* call_NaNBox64_221;
         auto NaNBox64_221_arg0 = gen_operation(cc, bxor, (gen_operation(cc, band, ret_val_unbox_d_222, ((uint64_t)1<<63))), ret_val_unbox_d_223);
         x86::Gp ret_val_NaNBox64_221 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_NaNBox64_221, (uintptr_t)&vm_impl::_NaNBox64, FuncSignature::build<uint64_t, uintptr_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_NaNBox64_221), (uintptr_t)&vm_impl::_NaNBox64, FuncSignature::build<uint64_t, uintptr_t, uint64_t>());
         mov(cc, get_ptr_for(jh, traits::F0+ rd),
               ret_val_NaNBox64_221);
         setArg(call_unbox_d_222, 0, static_cast<uint32_t>(traits::FLEN));
@@ -9399,10 +9399,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -9423,16 +9423,16 @@ private:
             InvokeNode* call_unbox_d_225;
             auto unbox_d_225_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs1);
             x86::Gp ret_val_unbox_d_225 = get_reg_Gp(cc, 64, false);
-            cc.invoke(&call_unbox_d_225, &unbox_d, FuncSignature::build<uint64_t, uint32_t, uint64_t>());
+            cc.invoke(::asmjit::Out(call_unbox_d_225), ::asmjit::imm(unbox_d), FuncSignature::build<uint64_t, uint32_t, uint64_t>());
             InvokeNode* call_unbox_d_226;
             auto unbox_d_226_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs2);
             x86::Gp ret_val_unbox_d_226 = get_reg_Gp(cc, 64, false);
-            cc.invoke(&call_unbox_d_226, &unbox_d, FuncSignature::build<uint64_t, uint32_t, uint64_t>());
+            cc.invoke(::asmjit::Out(call_unbox_d_226), ::asmjit::imm(unbox_d), FuncSignature::build<uint64_t, uint32_t, uint64_t>());
             InvokeNode* call_fcmp_d_224;
             auto fcmp_d_224_arg0 = ret_val_unbox_d_225;
             auto fcmp_d_224_arg1 = ret_val_unbox_d_226;
             x86::Gp ret_val_fcmp_d_224 = get_reg_Gp(cc, 64, false);
-            cc.invoke(&call_fcmp_d_224, &fcmp_d, FuncSignature::build<uint64_t, uint64_t, uint64_t, uint32_t>());
+            cc.invoke(::asmjit::Out(call_fcmp_d_224), ::asmjit::imm(fcmp_d), FuncSignature::build<uint64_t, uint64_t, uint64_t, uint32_t>());
             auto res = ret_val_fcmp_d_224;
             setArg(call_unbox_d_225, 0, static_cast<uint32_t>(traits::FLEN));
             setArg(call_unbox_d_225, 1, unbox_d_225_arg1);
@@ -9451,7 +9451,7 @@ private:
             }
             InvokeNode* call_fget_flags_227;
             x86::Gp ret_val_fget_flags_227 = get_reg_Gp(cc, 32, false);
-            cc.invoke(&call_fget_flags_227, &fget_flags, FuncSignature::build<uint32_t>());
+            cc.invoke(::asmjit::Out(call_fget_flags_227), ::asmjit::imm(fget_flags), FuncSignature::build<uint32_t>());
             auto flags = ret_val_fget_flags_227;
             setRet(call_fget_flags_227, 0, ret_val_fget_flags_227);
             mov(cc, load_reg_from_mem(jh, traits::FCSR), gen_operation(cc, bor, (gen_operation(cc, band, load_reg_from_mem(jh, traits::FCSR), ~ static_cast<uint32_t>(traits::FFLAG_MASK))), (gen_operation(cc, band, flags, static_cast<uint32_t>(traits::FFLAG_MASK)))));
@@ -9478,10 +9478,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -9502,16 +9502,16 @@ private:
             InvokeNode* call_unbox_d_229;
             auto unbox_d_229_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs1);
             x86::Gp ret_val_unbox_d_229 = get_reg_Gp(cc, 64, false);
-            cc.invoke(&call_unbox_d_229, &unbox_d, FuncSignature::build<uint64_t, uint32_t, uint64_t>());
+            cc.invoke(::asmjit::Out(call_unbox_d_229), ::asmjit::imm(unbox_d), FuncSignature::build<uint64_t, uint32_t, uint64_t>());
             InvokeNode* call_unbox_d_230;
             auto unbox_d_230_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs2);
             x86::Gp ret_val_unbox_d_230 = get_reg_Gp(cc, 64, false);
-            cc.invoke(&call_unbox_d_230, &unbox_d, FuncSignature::build<uint64_t, uint32_t, uint64_t>());
+            cc.invoke(::asmjit::Out(call_unbox_d_230), ::asmjit::imm(unbox_d), FuncSignature::build<uint64_t, uint32_t, uint64_t>());
             InvokeNode* call_fcmp_d_228;
             auto fcmp_d_228_arg0 = ret_val_unbox_d_229;
             auto fcmp_d_228_arg1 = ret_val_unbox_d_230;
             x86::Gp ret_val_fcmp_d_228 = get_reg_Gp(cc, 64, false);
-            cc.invoke(&call_fcmp_d_228, &fcmp_d, FuncSignature::build<uint64_t, uint64_t, uint64_t, uint32_t>());
+            cc.invoke(::asmjit::Out(call_fcmp_d_228), ::asmjit::imm(fcmp_d), FuncSignature::build<uint64_t, uint64_t, uint64_t, uint32_t>());
             auto res = ret_val_fcmp_d_228;
             setArg(call_unbox_d_229, 0, static_cast<uint32_t>(traits::FLEN));
             setArg(call_unbox_d_229, 1, unbox_d_229_arg1);
@@ -9530,7 +9530,7 @@ private:
             }
             InvokeNode* call_fget_flags_231;
             x86::Gp ret_val_fget_flags_231 = get_reg_Gp(cc, 32, false);
-            cc.invoke(&call_fget_flags_231, &fget_flags, FuncSignature::build<uint32_t>());
+            cc.invoke(::asmjit::Out(call_fget_flags_231), ::asmjit::imm(fget_flags), FuncSignature::build<uint32_t>());
             auto flags = ret_val_fget_flags_231;
             setRet(call_fget_flags_231, 0, ret_val_fget_flags_231);
             mov(cc, load_reg_from_mem(jh, traits::FCSR), gen_operation(cc, bor, (gen_operation(cc, band, load_reg_from_mem(jh, traits::FCSR), ~ static_cast<uint32_t>(traits::FFLAG_MASK))), (gen_operation(cc, band, flags, static_cast<uint32_t>(traits::FFLAG_MASK)))));
@@ -9557,10 +9557,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -9581,16 +9581,16 @@ private:
             InvokeNode* call_unbox_d_233;
             auto unbox_d_233_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs1);
             x86::Gp ret_val_unbox_d_233 = get_reg_Gp(cc, 64, false);
-            cc.invoke(&call_unbox_d_233, &unbox_d, FuncSignature::build<uint64_t, uint32_t, uint64_t>());
+            cc.invoke(::asmjit::Out(call_unbox_d_233), ::asmjit::imm(unbox_d), FuncSignature::build<uint64_t, uint32_t, uint64_t>());
             InvokeNode* call_unbox_d_234;
             auto unbox_d_234_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs2);
             x86::Gp ret_val_unbox_d_234 = get_reg_Gp(cc, 64, false);
-            cc.invoke(&call_unbox_d_234, &unbox_d, FuncSignature::build<uint64_t, uint32_t, uint64_t>());
+            cc.invoke(::asmjit::Out(call_unbox_d_234), ::asmjit::imm(unbox_d), FuncSignature::build<uint64_t, uint32_t, uint64_t>());
             InvokeNode* call_fcmp_d_232;
             auto fcmp_d_232_arg0 = ret_val_unbox_d_233;
             auto fcmp_d_232_arg1 = ret_val_unbox_d_234;
             x86::Gp ret_val_fcmp_d_232 = get_reg_Gp(cc, 64, false);
-            cc.invoke(&call_fcmp_d_232, &fcmp_d, FuncSignature::build<uint64_t, uint64_t, uint64_t, uint32_t>());
+            cc.invoke(::asmjit::Out(call_fcmp_d_232), ::asmjit::imm(fcmp_d), FuncSignature::build<uint64_t, uint64_t, uint64_t, uint32_t>());
             auto res = ret_val_fcmp_d_232;
             setArg(call_unbox_d_233, 0, static_cast<uint32_t>(traits::FLEN));
             setArg(call_unbox_d_233, 1, unbox_d_233_arg1);
@@ -9609,7 +9609,7 @@ private:
             }
             InvokeNode* call_fget_flags_235;
             x86::Gp ret_val_fget_flags_235 = get_reg_Gp(cc, 32, false);
-            cc.invoke(&call_fget_flags_235, &fget_flags, FuncSignature::build<uint32_t>());
+            cc.invoke(::asmjit::Out(call_fget_flags_235), ::asmjit::imm(fget_flags), FuncSignature::build<uint32_t>());
             auto flags = ret_val_fget_flags_235;
             setRet(call_fget_flags_235, 0, ret_val_fget_flags_235);
             mov(cc, load_reg_from_mem(jh, traits::FCSR), gen_operation(cc, bor, (gen_operation(cc, band, load_reg_from_mem(jh, traits::FCSR), ~ static_cast<uint32_t>(traits::FFLAG_MASK))), (gen_operation(cc, band, flags, static_cast<uint32_t>(traits::FFLAG_MASK)))));
@@ -9635,10 +9635,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -9659,11 +9659,11 @@ private:
             InvokeNode* call_unbox_d_237;
             auto unbox_d_237_arg1 = load_reg_from_mem_Gp(jh, traits::F0 + rs1);
             x86::Gp ret_val_unbox_d_237 = get_reg_Gp(cc, 64, false);
-            cc.invoke(&call_unbox_d_237, &unbox_d, FuncSignature::build<uint64_t, uint32_t, uint64_t>());
+            cc.invoke(::asmjit::Out(call_unbox_d_237), ::asmjit::imm(unbox_d), FuncSignature::build<uint64_t, uint32_t, uint64_t>());
             InvokeNode* call_fclass_d_236;
             auto fclass_d_236_arg0 = ret_val_unbox_d_237;
             x86::Gp ret_val_fclass_d_236 = get_reg_Gp(cc, 64, false);
-            cc.invoke(&call_fclass_d_236, &fclass_d, FuncSignature::build<uint64_t, uint64_t>());
+            cc.invoke(::asmjit::Out(call_fclass_d_236), ::asmjit::imm(fclass_d), FuncSignature::build<uint64_t, uint64_t>());
             auto res = ret_val_fclass_d_236;
             setArg(call_unbox_d_237, 0, static_cast<uint32_t>(traits::FLEN));
             setArg(call_unbox_d_237, 1, unbox_d_237_arg1);
@@ -9698,10 +9698,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -9722,7 +9722,7 @@ private:
         InvokeNode* call_NaNBox64_238;
         auto NaNBox64_238_arg0 = res;
         x86::Gp ret_val_NaNBox64_238 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_NaNBox64_238, (uintptr_t)&vm_impl::_NaNBox64, FuncSignature::build<uint64_t, uintptr_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_NaNBox64_238), (uintptr_t)&vm_impl::_NaNBox64, FuncSignature::build<uint64_t, uintptr_t, uint64_t>());
         mov(cc, get_ptr_for(jh, traits::F0+ rd+8),
               ret_val_NaNBox64_238);
         setArg(call_NaNBox64_238, 0, reinterpret_cast<uintptr_t>(this));
@@ -9750,10 +9750,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -9792,10 +9792,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -9816,7 +9816,7 @@ private:
         InvokeNode* call_NaNBox64_239;
         auto NaNBox64_239_arg0 = res;
         x86::Gp ret_val_NaNBox64_239 = get_reg_Gp(cc, 64, false);
-        cc.invoke(&call_NaNBox64_239, (uintptr_t)&vm_impl::_NaNBox64, FuncSignature::build<uint64_t, uintptr_t, uint64_t>());
+        cc.invoke(::asmjit::Out(call_NaNBox64_239), (uintptr_t)&vm_impl::_NaNBox64, FuncSignature::build<uint64_t, uintptr_t, uint64_t>());
         mov(cc, get_ptr_for(jh, traits::F0+ rd),
               ret_val_NaNBox64_239);
         setArg(call_NaNBox64_239, 0, reinterpret_cast<uintptr_t>(this));
@@ -9843,10 +9843,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -9885,10 +9885,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -9921,10 +9921,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -9957,10 +9957,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
         }
         cc.comment(fmt::format("illegal_instruction{:#x}:",pc.val).c_str());
         gen_sync(jh, PRE_SYNC, instr_descr.size());
@@ -10055,11 +10055,11 @@ void vm_impl<ARCH>::gen_block_epilogue(jit_holder& jh){
     mov(cc, current_pc, get_ptr_for(jh, traits::PC));
 
     InvokeNode* call_enter_trap;
-    cc.invoke(&call_enter_trap, &enter_trap, FuncSignature::build<uint64_t, void*, uint64_t, uint64_t, uint64_t>());
-    call_enter_trap->setArg(0, jh.arch_if_ptr);
-    call_enter_trap->setArg(1, current_trap_state);
-    call_enter_trap->setArg(2, current_pc);
-    call_enter_trap->setArg(3, jh.globals[TVAL]);
+    cc.invoke(::asmjit::Out(call_enter_trap), ::asmjit::imm(enter_trap), FuncSignature::build<uint64_t, void*, uint64_t, uint64_t, uint64_t>());
+    call_enter_trap->set_arg(0, jh.arch_if_ptr);
+    call_enter_trap->set_arg(1, current_trap_state);
+    call_enter_trap->set_arg(2, current_pc);
+    call_enter_trap->set_arg(3, jh.globals[TVAL]);
 
     x86_reg_t current_next_pc = get_reg_for(cc, traits::NEXT_PC);
     mov(cc, current_next_pc, get_ptr_for(jh, traits::NEXT_PC));

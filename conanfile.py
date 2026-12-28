@@ -49,7 +49,7 @@ class Pkg(ConanFile):
         self.requires("jsoncpp/1.9.6")
         self.requires("zlib/1.3.1")
         if self.options.with_asmjit:
-            self.requires("asmjit/cci.20240531")
+            self.requires("asmjit/cci.20251209")
         if self.options.with_llvm:
             self.requires("llvm-core/19.1.7")
         if self.options.with_systemc:

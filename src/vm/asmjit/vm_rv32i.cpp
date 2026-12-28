@@ -36,7 +36,7 @@
 #include <iss/debugger/server.h>
 #include <iss/iss.h>
 #include <iss/asmjit/vm_base.h>
-#include <asmjit/asmjit.h>
+#include <asmjit/x86.h>
 #include <util/logging.h>
 #include <iss/instruction_decoder.h>
 
@@ -270,10 +270,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -317,10 +317,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -364,10 +364,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -423,10 +423,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -449,10 +449,10 @@ private:
             auto new_pc = gen_ext(cc, 
                 (gen_operation(cc, band, (gen_operation(cc, add, load_reg_from_mem_Gp(jh, traits::X0 + rs1), (int16_t)sext<12>(imm))), addr_mask)), 32, true);
             {
-            auto label_merge = cc.newLabel();
+            auto label_merge = cc.new_label();
             auto cond =  gen_operation(cc, urem, new_pc, static_cast<uint32_t>(traits::INSTR_ALIGNMENT));
             cmp(cc, cond, 0);
-            auto label_else = cc.newLabel();
+            auto label_else = cc.new_label();
             cc.je(label_else);
             {
                 gen_set_tval(jh, new_pc);
@@ -494,10 +494,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -517,7 +517,7 @@ private:
         }
         else {
             {
-            auto label_merge = cc.newLabel();
+            auto label_merge = cc.new_label();
             auto cond =  gen_operation(cc, eq, load_reg_from_mem_Gp(jh, traits::X0 + rs1), load_reg_from_mem_Gp(jh, traits::X0 + rs2));
             cmp(cc, cond, 0);
             cc.je(label_merge);
@@ -558,10 +558,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -581,7 +581,7 @@ private:
         }
         else {
             {
-            auto label_merge = cc.newLabel();
+            auto label_merge = cc.new_label();
             auto cond =  gen_operation(cc, ne, load_reg_from_mem_Gp(jh, traits::X0 + rs1), load_reg_from_mem_Gp(jh, traits::X0 + rs2));
             cmp(cc, cond, 0);
             cc.je(label_merge);
@@ -622,10 +622,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -645,7 +645,7 @@ private:
         }
         else {
             {
-            auto label_merge = cc.newLabel();
+            auto label_merge = cc.new_label();
             auto cond =  gen_operation(cc, lt, gen_ext(cc, 
                 load_reg_from_mem_Gp(jh, traits::X0 + rs1), 32, false), gen_ext(cc, 
                 load_reg_from_mem_Gp(jh, traits::X0 + rs2), 32, false));
@@ -688,10 +688,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -711,7 +711,7 @@ private:
         }
         else {
             {
-            auto label_merge = cc.newLabel();
+            auto label_merge = cc.new_label();
             auto cond =  gen_operation(cc, gte, gen_ext(cc, 
                 load_reg_from_mem_Gp(jh, traits::X0 + rs1), 32, false), gen_ext(cc, 
                 load_reg_from_mem_Gp(jh, traits::X0 + rs2), 32, false));
@@ -754,10 +754,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -777,7 +777,7 @@ private:
         }
         else {
             {
-            auto label_merge = cc.newLabel();
+            auto label_merge = cc.new_label();
             auto cond =  gen_operation(cc, ltu, load_reg_from_mem_Gp(jh, traits::X0 + rs1), load_reg_from_mem_Gp(jh, traits::X0 + rs2));
             cmp(cc, cond, 0);
             cc.je(label_merge);
@@ -818,10 +818,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -841,7 +841,7 @@ private:
         }
         else {
             {
-            auto label_merge = cc.newLabel();
+            auto label_merge = cc.new_label();
             auto cond =  gen_operation(cc, gteu, load_reg_from_mem_Gp(jh, traits::X0 + rs1), load_reg_from_mem_Gp(jh, traits::X0 + rs2));
             cmp(cc, cond, 0);
             cc.je(label_merge);
@@ -882,10 +882,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -935,10 +935,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -988,10 +988,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -1041,10 +1041,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -1093,10 +1093,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -1145,10 +1145,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -1193,10 +1193,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -1241,10 +1241,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -1289,10 +1289,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -1338,10 +1338,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -1360,8 +1360,8 @@ private:
         }
         else {
             if(rd!=0){
-                auto label_then1 = cc.newLabel();
-                auto label_merge1 = cc.newLabel();
+                auto label_then1 = cc.new_label();
+                auto label_merge1 = cc.new_label();
                 auto tmp_reg1 = get_reg_Gp(cc, 8, false);
                 cmp(cc, gen_ext(cc, load_reg_from_mem_Gp(jh, traits::X0 + rs1), 32, true), (int16_t)sext<12>(imm));
                 cc.jl(label_then1);
@@ -1398,10 +1398,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -1420,8 +1420,8 @@ private:
         }
         else {
             if(rd!=0){
-                auto label_then2 = cc.newLabel();
-                auto label_merge2 = cc.newLabel();
+                auto label_then2 = cc.new_label();
+                auto label_merge2 = cc.new_label();
                 auto tmp_reg2 = get_reg_Gp(cc, 8, false);
                 cmp(cc, load_reg_from_mem_Gp(jh, traits::X0 + rs1), (uint32_t)((int16_t)sext<12>(imm)));
                 cc.jb(label_then2);
@@ -1458,10 +1458,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -1506,10 +1506,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -1554,10 +1554,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -1602,10 +1602,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -1650,10 +1650,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -1698,10 +1698,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -1746,10 +1746,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -1795,10 +1795,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -1844,10 +1844,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -1892,10 +1892,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -1914,8 +1914,8 @@ private:
         }
         else {
             if(rd!=0){
-                auto label_then3 = cc.newLabel();
-                auto label_merge3 = cc.newLabel();
+                auto label_then3 = cc.new_label();
+                auto label_merge3 = cc.new_label();
                 auto tmp_reg3 = get_reg_Gp(cc, 8, false);
                 cmp(cc, gen_ext(cc, load_reg_from_mem_Gp(jh, traits::X0 + rs1), 32, true), gen_ext(cc, load_reg_from_mem_Gp(jh, traits::X0 + rs2), 32, true));
                 cc.jl(label_then3);
@@ -1952,10 +1952,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -1974,8 +1974,8 @@ private:
         }
         else {
             if(rd!=0){
-                auto label_then4 = cc.newLabel();
-                auto label_merge4 = cc.newLabel();
+                auto label_then4 = cc.new_label();
+                auto label_merge4 = cc.new_label();
                 auto tmp_reg4 = get_reg_Gp(cc, 8, false);
                 cmp(cc, load_reg_from_mem_Gp(jh, traits::X0 + rs1), load_reg_from_mem_Gp(jh, traits::X0 + rs2));
                 cc.jb(label_then4);
@@ -2012,10 +2012,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -2060,10 +2060,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -2108,10 +2108,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -2157,10 +2157,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -2205,10 +2205,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -2255,10 +2255,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -2291,10 +2291,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -2328,10 +2328,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -2365,10 +2365,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -2402,10 +2402,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -2420,7 +2420,7 @@ private:
         gen_instr_prologue(jh);
         /*generate behavior*/
         InvokeNode* call_wait_5;
-        cc.invoke(&call_wait_5, &wait, FuncSignature::build<void, uint32_t>());
+        cc.invoke(::asmjit::Out(call_wait_5), ::asmjit::imm(wait), FuncSignature::build<void, uint32_t>());
         setArg(call_wait_5, 0, 1);
         auto returnValue = CONT;
         
@@ -2444,10 +2444,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -2498,10 +2498,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -2551,10 +2551,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -2604,10 +2604,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -2654,10 +2654,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -2706,10 +2706,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -2758,10 +2758,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -2793,10 +2793,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
         }
         cc.comment(fmt::format("illegal_instruction{:#x}:",pc.val).c_str());
         gen_sync(jh, PRE_SYNC, instr_descr.size());
@@ -2891,11 +2891,11 @@ void vm_impl<ARCH>::gen_block_epilogue(jit_holder& jh){
     mov(cc, current_pc, get_ptr_for(jh, traits::PC));
 
     InvokeNode* call_enter_trap;
-    cc.invoke(&call_enter_trap, &enter_trap, FuncSignature::build<uint64_t, void*, uint64_t, uint64_t, uint64_t>());
-    call_enter_trap->setArg(0, jh.arch_if_ptr);
-    call_enter_trap->setArg(1, current_trap_state);
-    call_enter_trap->setArg(2, current_pc);
-    call_enter_trap->setArg(3, jh.globals[TVAL]);
+    cc.invoke(::asmjit::Out(call_enter_trap), ::asmjit::imm(enter_trap), FuncSignature::build<uint64_t, void*, uint64_t, uint64_t, uint64_t>());
+    call_enter_trap->set_arg(0, jh.arch_if_ptr);
+    call_enter_trap->set_arg(1, current_trap_state);
+    call_enter_trap->set_arg(2, current_pc);
+    call_enter_trap->set_arg(3, jh.globals[TVAL]);
 
     x86_reg_t current_next_pc = get_reg_for(cc, traits::NEXT_PC);
     mov(cc, current_next_pc, get_ptr_for(jh, traits::NEXT_PC));

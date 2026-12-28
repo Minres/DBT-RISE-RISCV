@@ -42,7 +42,7 @@ def nativeTypeSize(int size){
 #include <iss/debugger/server.h>
 #include <iss/iss.h>
 #include <iss/asmjit/vm_base.h>
-#include <asmjit/asmjit.h>
+#include <asmjit/x86.h>
 #include <util/logging.h>
 #include <iss/instruction_decoder.h>
 <%
@@ -295,10 +295,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
 
         }
         x86::Compiler& cc = jh.cc;
@@ -329,10 +329,10 @@ private:
             InvokeNode* call_print_disass;
             char* mnemonic_ptr = strdup(mnemonic.c_str());
             jh.disass_collection.push_back(mnemonic_ptr);
-            jh.cc.invoke(&call_print_disass, &print_disass, FuncSignature::build<void, void *, uint64_t, char *>());
-            call_print_disass->setArg(0, jh.arch_if_ptr);
-            call_print_disass->setArg(1, pc.val);
-            call_print_disass->setArg(2, mnemonic_ptr);
+            jh.cc.invoke(::asmjit::Out(call_print_disass), ::asmjit::imm(print_disass), FuncSignature::build<void, void *, uint64_t, char *>());
+            call_print_disass->set_arg(0, jh.arch_if_ptr);
+            call_print_disass->set_arg(1, pc.val);
+            call_print_disass->set_arg(2, mnemonic_ptr);
         }
         cc.comment(fmt::format("illegal_instruction{:#x}:",pc.val).c_str());
         gen_sync(jh, PRE_SYNC, instr_descr.size());
@@ -427,11 +427,11 @@ void vm_impl<ARCH>::gen_block_epilogue(jit_holder& jh){
     mov(cc, current_pc, get_ptr_for(jh, traits::PC));
 
     InvokeNode* call_enter_trap;
-    cc.invoke(&call_enter_trap, &enter_trap, FuncSignature::build<uint64_t, void*, uint64_t, uint64_t, uint64_t>());
-    call_enter_trap->setArg(0, jh.arch_if_ptr);
-    call_enter_trap->setArg(1, current_trap_state);
-    call_enter_trap->setArg(2, current_pc);
-    call_enter_trap->setArg(3, jh.globals[TVAL]);
+    cc.invoke(::asmjit::Out(call_enter_trap), ::asmjit::imm(enter_trap), FuncSignature::build<uint64_t, void*, uint64_t, uint64_t, uint64_t>());
+    call_enter_trap->set_arg(0, jh.arch_if_ptr);
+    call_enter_trap->set_arg(1, current_trap_state);
+    call_enter_trap->set_arg(2, current_pc);
+    call_enter_trap->set_arg(3, jh.globals[TVAL]);
 
     x86_reg_t current_next_pc = get_reg_for(cc, traits::NEXT_PC);
     mov(cc, current_next_pc, get_ptr_for(jh, traits::NEXT_PC));
