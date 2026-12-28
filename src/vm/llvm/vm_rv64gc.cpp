@@ -12470,7 +12470,7 @@ namespace iss {
 namespace {
 
 volatile std::array<bool, 3> dummy = {
-        core_factory::instance().register_creator("rv64gc|msu_vp|llvm", [](unsigned port, void* init_data) -> std::tuple<cpu_ptr, vm_ptr>{
+        core_factory::instance().register_creator("rv64gc_msu:llvm", [](unsigned port, void* init_data) -> std::tuple<cpu_ptr, vm_ptr>{
             auto* cpu = new iss::arch::riscv_hart_msu_vp<iss::arch::rv64gc>();
 		    auto vm = new llvm::rv64gc::vm_impl<arch::rv64gc>(*cpu, false);
 		    if (port != 0) debugger::server<debugger::gdb_session>::run_server(vm, port);
@@ -12480,7 +12480,7 @@ volatile std::array<bool, 3> dummy = {
             }
             return {cpu_ptr{cpu}, vm_ptr{vm}};
         }),
-        core_factory::instance().register_creator("rv64gc|m_p|llvm", [](unsigned port, void* init_data) -> std::tuple<cpu_ptr, vm_ptr>{
+        core_factory::instance().register_creator("rv64gc_m:llvm", [](unsigned port, void* init_data) -> std::tuple<cpu_ptr, vm_ptr>{
             auto* cpu = new iss::arch::riscv_hart_m_p<iss::arch::rv64gc>();
 		    auto vm = new llvm::rv64gc::vm_impl<arch::rv64gc>(*cpu, false);
 		    if (port != 0) debugger::server<debugger::gdb_session>::run_server(vm, port);
@@ -12490,7 +12490,7 @@ volatile std::array<bool, 3> dummy = {
             }
             return {cpu_ptr{cpu}, vm_ptr{vm}};
         }),
-        core_factory::instance().register_creator("rv64gc|mu_p|llvm", [](unsigned port, void* init_data) -> std::tuple<cpu_ptr, vm_ptr>{
+        core_factory::instance().register_creator("rv64gc_mu:llvm", [](unsigned port, void* init_data) -> std::tuple<cpu_ptr, vm_ptr>{
             auto* cpu = new iss::arch::riscv_hart_mu_p<iss::arch::rv64gc>();
 		    auto vm = new llvm::rv64gc::vm_impl<arch::rv64gc>(*cpu, false);
 		    if (port != 0) debugger::server<debugger::gdb_session>::run_server(vm, port);
