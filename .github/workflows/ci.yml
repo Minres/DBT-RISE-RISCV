@@ -12,6 +12,7 @@ on:
       - '**CMakeLists.txt'
       - '.github/workflows/**'
       - 'conanfile.py'
+      - 'tests/asmjit/*.S'
   pull_request:
     paths:
       - '**.hpp'
@@ -22,6 +23,7 @@ on:
       - '**CMakeLists.txt'
       - '.github/workflows/**'
       - 'conanfile.py'
+      - 'tests/asmjit/*.S'
 
 jobs:
   cpp-compliance:
@@ -44,18 +46,33 @@ jobs:
 
       - name: Install dependencies
         run: |
-          sudo apt-get install -y g++ python3-pip cmake llvm-19-dev
+          sudo apt-get install -y g++ python3-pip cmake llvm-19-dev gcc-riscv64-unknown-elf
           pip3 install conan
+          conan profile detect --force
           cmake --version
 
       - name: Configure
-        run: cmake --preset Release -B build -DCMAKE_CXX_STANDARD=${{ matrix.cpp_std }} -DWITH_LLVM=ON -DWITH_SYSTEM_LLVM=ON
+        run: cmake --preset Release -B build -DCONAN_BUILD_PROFILE=default -DCMAKE_CXX_STANDARD=${{ matrix.cpp_std }} -DWITH_LLVM=ON -DWITH_SYSTEM_LLVM=ON
 
       - name: Build
         run: cmake --build build -j
 
       - name: Smoke test
         run: ./build/riscv-sim -h
+
+      - name: Execute AsmJit regression firmware
+        run: |
+          for bits in 32 64; do
+            abi=ilp32d
+            if [ "$bits" = 64 ]; then abi=lp64d; fi
+            riscv64-unknown-elf-gcc -nostdlib -march=rv${bits}gc -mabi=$abi \
+              -I contrib/fw -Wl,-Ttext=0x10000,--no-relax,-e,_start \
+              -o build/asmjit-smoke${bits}.elf tests/asmjit/smoke.S
+            for isa in rv${bits}gc_m rv${bits}gcv_m; do
+              python3 tests/asmjit/run_smoke.py ./build/riscv-sim \
+                build/asmjit-smoke${bits}.elf "$isa"
+            done
+          done
 
       # NOTE: .so filename is tied to VERSION in top-level CMakeLists.txt - update both together
       - name: Upload binary
