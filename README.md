@@ -28,6 +28,25 @@ The SystemC wrapper requires SCP logging support. This is supported by the SCC a
 
 Since DBT-RISE uses a generative approach other needed combinations or custom extension can be generated. For further information please do not hesitate to contact [info@minres.com](mailto:info@minres.com).
 
+## Matching dependency revisions
+
+When updating DBT-RISE-RISCV as a submodule, run these commands from its root to
+see which revisions the selected commit uses. Replace `HEAD` in both commands
+with another local commit to check it before upgrading.
+
+```sh
+git grep -F -A1 'DBT-RISE-Core.git' HEAD -- CMakeLists.txt
+git ls-tree HEAD gen_input/ISA softvector
+```
+
+The `GIT_TAG` in [CMakeLists.txt](CMakeLists.txt) selects the DBT-RISE-Core
+revision for a standalone build. If your parent project already defines the
+`dbt-rise-core` target, DBT-RISE-RISCV skips fetching Core. Use that same
+revision in the parent project to match the standalone build.
+
+The second command shows the commits recorded for the Git submodules listed in
+[.gitmodules](.gitmodules), even if you haven't initialized them yet.
+
 ## Standalone build instructions
 
 You need to have conan newer than version 2.0 available.
